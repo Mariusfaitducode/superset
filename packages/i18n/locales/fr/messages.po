@@ -1485,6 +1485,22 @@ msgstr "<0>{0}</0> n'est pas un dépôt git. Souhaitez-vous en initialiser un ?"
 msgid "<0>{0}</0> isn't connected to the Superset relay, so its runs will be skipped. Check its <1>host settings</1>, and make sure relay access is on in Settings > Remote Access on that device."
 msgstr "<0>{0}</0> n'est pas connecté au relais Superset, ses exécutions seront donc ignorées. Vérifiez ses <1>paramètres d'hôte</1> et assurez-vous que l'accès au relais est activé dans Paramètres > Accès distant sur cet appareil."
 
+#. placeholder {0}: counts.active
+msgid "<0>{0}</0> open"
+msgstr "<0>{0}</0> ouvertes"
+
+#. placeholder {0}: counts.talkedToday
+msgid "<0>{0}</0> talked to today"
+msgstr "<0>{0}</0> parlées aujourd’hui"
+
+#. placeholder {0}: counts.waiting
+msgid "<0>{0}</0> waiting on you"
+msgstr "<0>{0}</0> t’attendent"
+
+#. placeholder {0}: counts.working
+msgid "<0>{0}</0> working"
+msgstr "<0>{0}</0> au travail"
+
 msgid "<0>{displayName}</0> is requesting access to your Superset account"
 msgstr "<0>{displayName}</0> demande l'accès à votre compte Superset"
 
@@ -3294,6 +3310,9 @@ msgstr "Retour"
 msgid "Back to About"
 msgstr "Retour à À propos"
 
+msgid "Back to automatic"
+msgstr "Revenir en automatique"
+
 msgid "Back to automations"
 msgstr "Retour aux automatisations"
 
@@ -3734,9 +3753,6 @@ msgstr "En autorisant, vous permettez à cette application d'accéder à vos don
 msgid "By clicking continue, you agree to our <0>Terms of Service</0> and <1>Privacy Policy</1>."
 msgstr "En cliquant sur continuer, vous acceptez nos <0>Conditions d'utilisation</0> et notre <1>Politique de confidentialité</1>."
 
-msgid "By label"
-msgstr "Par étiquette"
-
 msgid "By signing in, you agree to our\n"
 "<0>Terms of Service</0> and <1>Privacy Policy</1>"
 msgstr "En vous connectant, vous acceptez nos\n"
@@ -3747,9 +3763,6 @@ msgstr "En vous connectant, vous acceptez nos <0>Conditions d'utilisation</0> et
 
 msgid "by spend"
 msgstr "par dépense"
-
-msgid "By status"
-msgstr "Par état"
 
 msgid "by tokens"
 msgstr "par tokens"
@@ -5195,6 +5208,9 @@ msgstr "Contexte utilisé : {compact}"
 msgid "Context window"
 msgstr "Fenêtre de contexte"
 
+msgid "Context window used"
+msgstr "Contexte utilisé"
+
 msgid "Continue"
 msgstr "Continuer"
 
@@ -5265,6 +5281,9 @@ msgstr "Statistiques des conversations"
 
 msgid "Conversation to-dos"
 msgstr "Tâches des conversations"
+
+msgid "Conversations by state"
+msgstr "Conversations par état"
 
 msgid "Convert to draft"
 msgstr "Convertir en brouillon"
@@ -12013,6 +12032,9 @@ msgstr "Aucun agent"
 msgid "No agent conversation in this workspace."
 msgstr "Aucune conversation d'agent dans cet espace de travail."
 
+msgid "No agent conversation is open in these workspaces."
+msgstr "Aucune conversation d’agent ouverte dans ces espaces de travail."
+
 msgid "No agent conversations yet."
 msgstr "Aucune conversation d'agent pour l'instant."
 
@@ -12340,6 +12362,9 @@ msgstr "Aucune méthode de fusion autorisée"
 
 msgid "No merged pull requests."
 msgstr "Aucune pull request fusionnée."
+
+msgid "No message from you"
+msgstr "Aucun message de ta part"
 
 msgid "No messages yet"
 msgstr "Aucun message pour l'instant"
@@ -12830,6 +12855,9 @@ msgstr "Pas aujourd'hui : la mettre dans Plus tard"
 msgctxt "agent status"
 msgid "Not updating"
 msgstr "Pas de mise à jour"
+
+msgid "Not yet today"
+msgstr "Pas encore aujourd’hui"
 
 msgid "Note"
 msgstr "Remarque"
@@ -17175,6 +17203,9 @@ msgstr "Définir le projet…"
 msgid "Set Run"
 msgstr "Définir l'exécution"
 
+msgid "Set state"
+msgstr "Définir l’état"
+
 msgid "Set the state"
 msgstr "Régler l'état"
 
@@ -18340,6 +18371,9 @@ msgstr "Sous-agent"
 
 msgid "Subagents"
 msgstr "Sous-agents"
+
+msgid "Subagents still running"
+msgstr "Sous-agents encore en cours"
 
 msgid "Subject contains..."
 msgstr "L'objet contient..."
@@ -19964,6 +19998,9 @@ msgstr "À vérifier"
 
 msgid "To close"
 msgstr "À fermer"
+
+msgid "To do"
+msgstr "À faire"
 
 msgid "To resume"
 msgstr "À reprendre"
@@ -21605,6 +21642,12 @@ msgstr "Espaces de travail"
 msgid "Workspaces are isolated task environments backed by git worktrees."
 msgstr "Les espaces de travail sont des environnements de tâche isolés reposant sur des worktrees git."
 
+msgid "Workspaces by label"
+msgstr "Espaces de travail par label"
+
+msgid "Workspaces by status"
+msgstr "Espaces de travail par statut"
+
 msgid "Workspaces on this device will show up here."
 msgstr "Les espaces de travail de cet appareil apparaîtront ici."
 
@@ -21932,6 +21975,9 @@ msgstr "Votre compte GitHub ne peut pas accéder à un dépôt de cet environnem
 
 msgid "Your GitHub link comes from the account you signed in with, so it shows as verified and cannot be edited here."
 msgstr "Votre lien GitHub provient du compte utilisé pour vous connecter : il s'affiche comme vérifié et ne peut pas être modifié ici."
+
+msgid "Your last message to this conversation"
+msgstr "Ton dernier message à cette conversation"
 
 msgid "Your last payment failed. Update your payment method to keep Pro."
 msgstr "Votre dernier paiement a échoué. Mettez à jour votre moyen de paiement pour conserver Pro."

@@ -5,6 +5,7 @@ import {
 } from "renderer/stores/workspace-focus";
 import type { AccessibleV2Workspace } from "../../hooks/useAccessibleV2Workspaces";
 import { useWorkspacesLabelViewStore } from "../../stores/workspacesLabelView";
+import { ConversationBoard } from "../ConversationBoard";
 import { V2WorkspacesBoard } from "../V2WorkspacesBoard";
 import { V2WorkspacesList } from "../V2WorkspacesList";
 import { WorkspacesLabelBoard } from "./WorkspacesLabelBoard";
@@ -38,6 +39,9 @@ export function LabeledWorkspacesViews({
 	);
 	if (viewMode === "list") {
 		return <V2WorkspacesList workspaces={filtered} isReady={isReady} />;
+	}
+	if (groupBy === "conversation") {
+		return <ConversationBoard workspaces={filtered} isReady={isReady} />;
 	}
 	return groupBy === "label" ? (
 		<WorkspacesLabelBoard workspaces={filtered} isReady={isReady} />

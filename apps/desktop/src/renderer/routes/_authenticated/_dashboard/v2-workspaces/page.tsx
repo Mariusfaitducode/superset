@@ -19,6 +19,7 @@ import {
 	type V2WorkspacesPrStateFilter,
 	type V2WorkspacesViewMode,
 } from "./stores/v2WorkspacesFilterStore";
+import { useWorkspacesLabelViewStore } from "./stores/workspacesLabelView";
 
 export type V2WorkspacesSearch = {
 	q?: string;
@@ -108,6 +109,7 @@ function V2WorkspacesPage() {
 	);
 	const pinFilter = useV2WorkspacesFilterStore((state) => state.pinFilter);
 	const viewMode = useV2WorkspacesFilterStore((state) => state.viewMode);
+	const groupBy = useWorkspacesLabelViewStore((state) => state.groupBy);
 	const archivedWindow = useV2WorkspacesFilterStore(
 		(state) => state.archivedWindow,
 	);
@@ -222,6 +224,8 @@ function V2WorkspacesPage() {
 		// Tombstones ride along so both views' Merged/Deleted groups work;
 		// each view scopes them by the shared archived window.
 		includeArchived: true,
+		// The conversation board shows no diff totals.
+		includeDiffStats: viewMode === "list" || groupBy !== "conversation",
 	});
 
 	// Re-rendering hundreds of rows takes hundreds of ms; deferring keeps

@@ -1485,6 +1485,22 @@ msgstr "<0>{0}</0> není git repozitář. Chcete ho inicializovat?"
 msgid "<0>{0}</0> isn't connected to the Superset relay, so its runs will be skipped. Check its <1>host settings</1>, and make sure relay access is on in Settings > Remote Access on that device."
 msgstr "<0>{0}</0> není připojen k Superset relay, takže jeho běhy budou přeskočeny. Zkontrolujte jeho <1>nastavení hosta</1> a ujistěte se, že je na tom zařízení zapnutý přístup přes relay v Nastavení > Vzdálený přístup."
 
+#. placeholder {0}: counts.active
+msgid "<0>{0}</0> open"
+msgstr "<0>{0}</0> otevřených"
+
+#. placeholder {0}: counts.talkedToday
+msgid "<0>{0}</0> talked to today"
+msgstr "<0>{0}</0> dnes osloveno"
+
+#. placeholder {0}: counts.waiting
+msgid "<0>{0}</0> waiting on you"
+msgstr "<0>{0}</0> čeká na tebe"
+
+#. placeholder {0}: counts.working
+msgid "<0>{0}</0> working"
+msgstr "<0>{0}</0> pracuje"
+
 msgid "<0>{displayName}</0> is requesting access to your Superset account"
 msgstr "<0>{displayName}</0> žádá o přístup k vašemu účtu Superset"
 
@@ -3294,6 +3310,9 @@ msgstr "Zpět"
 msgid "Back to About"
 msgstr "Zpět na O nás"
 
+msgid "Back to automatic"
+msgstr "Zpět na automatiku"
+
 msgid "Back to automations"
 msgstr "Zpět na automatizace"
 
@@ -3734,9 +3753,6 @@ msgstr "Autorizací umožníte této aplikaci přístup k vašim datům podle je
 msgid "By clicking continue, you agree to our <0>Terms of Service</0> and <1>Privacy Policy</1>."
 msgstr "Kliknutím na Pokračovat souhlasíte s <0>podmínkami služby</0> a <1>zásadami ochrany soukromí</1>."
 
-msgid "By label"
-msgstr "Podle štítku"
-
 msgid "By signing in, you agree to our\n"
 "<0>Terms of Service</0> and <1>Privacy Policy</1>"
 msgstr "Přihlášením souhlasíte s\n"
@@ -3747,9 +3763,6 @@ msgstr "Přihlášením souhlasíte s <0>podmínkami služby</0> a <1>zásadami 
 
 msgid "by spend"
 msgstr "podle útraty"
-
-msgid "By status"
-msgstr "Podle stavu"
 
 msgid "by tokens"
 msgstr "podle tokenů"
@@ -5195,6 +5208,9 @@ msgstr "Využitý kontext: {compact}"
 msgid "Context window"
 msgstr "Kontextové okno"
 
+msgid "Context window used"
+msgstr "Využité kontextové okno"
+
 msgid "Continue"
 msgstr "Pokračovat"
 
@@ -5265,6 +5281,9 @@ msgstr "Statistiky konverzací"
 
 msgid "Conversation to-dos"
 msgstr "Úkoly konverzací"
+
+msgid "Conversations by state"
+msgstr "Konverzace podle stavu"
 
 msgid "Convert to draft"
 msgstr "Převést na koncept"
@@ -12013,6 +12032,9 @@ msgstr "Žádný agent"
 msgid "No agent conversation in this workspace."
 msgstr "V tomto pracovním prostoru není žádná konverzace agenta."
 
+msgid "No agent conversation is open in these workspaces."
+msgstr "V těchto pracovních prostorech není otevřená žádná konverzace agenta."
+
 msgid "No agent conversations yet."
 msgstr "Zatím žádné konverzace agentů."
 
@@ -12340,6 +12362,9 @@ msgstr "Není povolena žádná metoda sloučení"
 
 msgid "No merged pull requests."
 msgstr "Žádné sloučené pull requesty."
+
+msgid "No message from you"
+msgstr "Žádná zpráva od tebe"
 
 msgid "No messages yet"
 msgstr "Zatím žádné zprávy"
@@ -12830,6 +12855,9 @@ msgstr "Dnes ne: přesunout do Později"
 msgctxt "agent status"
 msgid "Not updating"
 msgstr "Bez aktualizací"
+
+msgid "Not yet today"
+msgstr "Dnes ještě ne"
 
 msgid "Note"
 msgstr "Poznámka"
@@ -17175,6 +17203,9 @@ msgstr "Nastavit projekt…"
 msgid "Set Run"
 msgstr "Nastavit spuštění"
 
+msgid "Set state"
+msgstr "Nastavit stav"
+
 msgid "Set the state"
 msgstr "Nastavit stav"
 
@@ -18340,6 +18371,9 @@ msgstr "Subagent"
 
 msgid "Subagents"
 msgstr "Subagenti"
+
+msgid "Subagents still running"
+msgstr "Subagenti stále běží"
 
 msgid "Subject contains..."
 msgstr "Předmět obsahuje..."
@@ -19964,6 +19998,9 @@ msgstr "Ke kontrole"
 
 msgid "To close"
 msgstr "K zavření"
+
+msgid "To do"
+msgstr "K vyřízení"
 
 msgid "To resume"
 msgstr "K obnovení"
@@ -21605,6 +21642,12 @@ msgstr "Pracovní prostory"
 msgid "Workspaces are isolated task environments backed by git worktrees."
 msgstr "Pracovní prostory jsou izolovaná prostředí pro úkoly postavená na git worktree."
 
+msgid "Workspaces by label"
+msgstr "Pracovní prostory podle štítku"
+
+msgid "Workspaces by status"
+msgstr "Pracovní prostory podle stavu"
+
 msgid "Workspaces on this device will show up here."
 msgstr "Pracovní prostory na tomto zařízení se objeví tady."
 
@@ -21932,6 +21975,9 @@ msgstr "Váš účet GitHub nemá přístup k repozitáři tohoto prostředí"
 
 msgid "Your GitHub link comes from the account you signed in with, so it shows as verified and cannot be edited here."
 msgstr "Odkaz na GitHub pochází z účtu, kterým jste se přihlásili, proto je označen jako ověřený a nelze ho zde upravit."
+
+msgid "Your last message to this conversation"
+msgstr "Tvoje poslední zpráva této konverzaci"
 
 msgid "Your last payment failed. Update your payment method to keep Pro."
 msgstr "Poslední platba se nezdařila. Aktualizujte způsob platby, abyste si Pro zachovali."

@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
-export type WorkspacesGroupBy = "status" | "label";
+export type WorkspacesGroupBy = "conversation" | "status" | "label";
 
 interface WorkspacesLabelViewState {
 	/** Label names; a workspace must have every one. Empty = no filter. */
@@ -17,7 +17,7 @@ export const useWorkspacesLabelViewStore = create<WorkspacesLabelViewState>()(
 	persist(
 		(set) => ({
 			labelFilters: [],
-			groupBy: "status",
+			groupBy: "conversation",
 			toggleLabelFilter: (name) =>
 				set((state) => {
 					const key = name.toLowerCase();
@@ -34,7 +34,16 @@ export const useWorkspacesLabelViewStore = create<WorkspacesLabelViewState>()(
 		}),
 		{
 			name: "workspaces-label-view-v1",
-			version: 1,
+			version: 2,
+			// The board opens by conversation once, then keeps the user's choice.
+			migrate: (persisted, version) => {
+				const state = persisted as Partial<WorkspacesLabelViewState>;
+				return {
+					labelFilters: state.labelFilters ?? [],
+					groupBy:
+						version < 2 ? "conversation" : (state.groupBy ?? "conversation"),
+				};
+			},
 			partialize: ({ labelFilters, groupBy }) => ({ labelFilters, groupBy }),
 		},
 	),
