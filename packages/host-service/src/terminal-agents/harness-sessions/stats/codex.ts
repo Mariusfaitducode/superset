@@ -4,7 +4,12 @@ import {
 	matchModelRate,
 } from "../../../trpc/router/usage/history/pricing";
 import { codexContextWindow } from "../context-window";
-import { addToTotals, emptyTotals, recordEventTime } from "./totals";
+import {
+	addToTotals,
+	emptyTotals,
+	recordEventTime,
+	recordPromptTime,
+} from "./totals";
 import type {
 	CodexStatsState,
 	SessionStats,
@@ -40,6 +45,7 @@ export function emptyCodexStats(): CodexStatsState {
 		turns: 0,
 		startedAt: null,
 		lastEventAt: null,
+		lastPromptAt: null,
 		totals: emptyTotals(),
 		lastDeltaSignature: null,
 		reportedTotals: null,
@@ -94,6 +100,7 @@ export function codexStatsReader(
 			}
 			if (payload?.type === "user_message") {
 				state.turns += 1;
+				recordPromptTime(state, parsed.timestamp);
 				return;
 			}
 			if (payload?.type !== "token_count" || !payload.info) return;
@@ -134,5 +141,6 @@ export function codexSessionStats(state: CodexStatsState): SessionStats | null {
 		costUsd: totals.requests > 0 ? totals.costUsd : null,
 		startedAt: state.startedAt,
 		lastEventAt: state.lastEventAt,
+		lastPromptAt: state.lastPromptAt ?? null,
 	};
 }
