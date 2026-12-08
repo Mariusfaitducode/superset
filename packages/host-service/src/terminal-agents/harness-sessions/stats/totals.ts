@@ -37,3 +37,14 @@ export function recordEventTime(
 	state.lastEventAt =
 		state.lastEventAt === null ? at : Math.max(state.lastEventAt, at);
 }
+
+/** Keeps the latest prompt time of a session. */
+export function recordPromptTime(
+	state: { lastPromptAt?: number | null },
+	raw: unknown,
+): void {
+	if (typeof raw !== "string") return;
+	const at = Date.parse(raw);
+	if (!Number.isFinite(at)) return;
+	state.lastPromptAt = Math.max(state.lastPromptAt ?? at, at);
+}

@@ -4,7 +4,12 @@ import {
 	matchModelRate,
 } from "../../../trpc/router/usage/history/pricing";
 import { claudeContextWindow } from "../context-window";
-import { addToTotals, emptyTotals, recordEventTime } from "./totals";
+import {
+	addToTotals,
+	emptyTotals,
+	recordEventTime,
+	recordPromptTime,
+} from "./totals";
 import type {
 	ClaudeRequest,
 	ClaudeStatsState,
@@ -18,6 +23,9 @@ interface ClaudeLine {
 	isSidechain?: boolean;
 	isMeta?: boolean;
 	timestamp?: string;
+	/** Who wrote a user line. Absent in older Claude Code versions. */
+	origin?: { kind?: string } | null;
+	promptSource?: string;
 	message?: {
 		id?: string;
 		model?: string;
@@ -42,6 +50,7 @@ export function emptyClaudeStats(): ClaudeStatsState {
 		turns: 0,
 		startedAt: null,
 		lastEventAt: null,
+		lastPromptAt: null,
 		totals: emptyTotals(),
 		countedRequestKeys: [],
 		pendingKey: null,
@@ -59,6 +68,38 @@ function isPrompt(content: unknown): boolean {
 			typeof block.text === "string" &&
 			block.text.trim().length > 0,
 	);
+}
+
+function promptText(content: unknown): string {
+	if (typeof content === "string") return content.trimStart();
+	if (!Array.isArray(content)) return "";
+	for (const block of content as Array<{
+		type?: unknown;
+		text?: unknown;
+	} | null>) {
+		if (block?.type === "text" && typeof block.text === "string") {
+			return block.text.trimStart();
+		}
+	}
+	return "";
+}
+
+const MACHINE_PROMPT_PREFIXES = [
+	"<task-notification>",
+	"This session is being continued from a previous conversation",
+];
+
+/**
+ * Tell a message the user wrote from one the harness wrote in the user's
+ * place: a background task result, a resume summary, an SDK call.
+ */
+function isHumanPrompt(line: ClaudeLine): boolean {
+	if (line.origin?.kind) return line.origin.kind === "human";
+	if (line.promptSource === "sdk" || line.promptSource === "system") {
+		return false;
+	}
+	const text = promptText(line.message?.content);
+	return !MACHINE_PROMPT_PREFIXES.some((prefix) => text.startsWith(prefix));
 }
 
 function toRequest(line: ClaudeLine): ClaudeRequest | null {
@@ -128,6 +169,9 @@ export function claudeStatsReader(
 				recordEventTime(state, parsed.timestamp);
 				if (!parsed.isMeta && isPrompt(parsed.message?.content)) {
 					state.turns += 1;
+					if (isHumanPrompt(parsed)) {
+						recordPromptTime(state, parsed.timestamp);
+					}
 				}
 				return;
 			}
@@ -187,5 +231,6 @@ export function claudeSessionStats(
 		costUsd: totals.costUsd,
 		startedAt: state.startedAt,
 		lastEventAt: state.lastEventAt,
+		lastPromptAt: state.lastPromptAt ?? null,
 	};
 }

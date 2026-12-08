@@ -16,6 +16,8 @@ export interface SessionStats {
 	costUsd: number | null;
 	startedAt: number | null;
 	lastEventAt: number | null;
+	/** When the user last sent the agent a message; null when unknown. */
+	lastPromptAt: number | null;
 }
 
 export interface TokenTotals extends TokenCounts {
@@ -28,6 +30,8 @@ interface CommonState {
 	turns: number;
 	startedAt: number | null;
 	lastEventAt: number | null;
+	/** Absent in a cursor read before the field existed. */
+	lastPromptAt?: number | null;
 	totals: TokenTotals;
 }
 

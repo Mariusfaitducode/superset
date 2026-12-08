@@ -5,11 +5,13 @@ import { useQueries } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { resolveProjectIconUrl } from "renderer/hooks/host-projects/resolveProjectIconUrl";
 import { useHostProjects } from "renderer/hooks/host-projects/useHostProjects";
+import { useHostAgentEventRefresh } from "renderer/hooks/host-service/useHostAgentEventRefresh";
 import { deriveTerminalAgentStatus } from "renderer/hooks/host-service/useTerminalAgentStatuses";
 import { useHostWorkspacesSource } from "renderer/hooks/host-workspaces/useHostWorkspaces";
 import { useKnownHosts } from "renderer/hooks/known-hosts/useKnownHosts";
 import { useActiveOrganizationId } from "renderer/hooks/useActiveOrganizationId";
 import { useRelayUrl } from "renderer/hooks/useRelayUrl";
+import { countLiveChildren } from "renderer/lib/agent-state";
 import { authClient } from "renderer/lib/auth-client";
 import { cloudTrpc } from "renderer/lib/cloud-trpc";
 import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
@@ -158,6 +160,11 @@ interface UseAccessibleV2WorkspacesOptions {
 	 * device filter — the archived fetch rides the scoped host source.
 	 */
 	includeArchived?: boolean;
+	/**
+	 * Read each workspace's diff totals (a git status per workspace every
+	 * 30 s). Off when no shown view renders them. Default true.
+	 */
+	includeDiffStats?: boolean;
 }
 
 function workspaceMatchesSearch(
@@ -241,6 +248,18 @@ function useStableByWorkspaceId<T>(entries: [string, T][]): Map<string, T> {
 	);
 }
 
+function terminalAgentsQueryKey(target: {
+	organizationId: string;
+	machineId: string;
+}) {
+	return [
+		"v2-workspaces",
+		"terminal-agents",
+		target.organizationId,
+		target.machineId,
+	] as const;
+}
+
 export const V2_WORKSPACES_PULL_REQUEST_QUERY_KEY_PREFIX = [
 	"v2-workspaces",
 	"pull-requests",
@@ -257,6 +276,7 @@ export function useAccessibleV2Workspaces(
 	const agentStatusFilters = options.agentStatusFilters ?? [];
 	const creatorFilters = options.creatorFilters ?? [];
 	const pinFilter = options.pinFilter ?? "all";
+	const includeDiffStats = options.includeDiffStats ?? true;
 	const { data: session } = authClient.useSession();
 	const collections = useCollections();
 	const { machineId, activeHostUrl } = useLocalHostService();
@@ -579,16 +599,12 @@ export function useAccessibleV2Workspaces(
 	const prByWorkspaceId = useStableByWorkspaceId(prSummaryEntries);
 
 	// Live agent status, one host-wide query per host — never per workspace
-	// (a 100-row board must not fan out 100 binding queries).
+	// (a 100-row board must not fan out 100 binding queries). Host events
+	// refresh it at once; the slow poll covers a missed event.
 	const terminalAgentQueries = useQueries({
 		queries: pullRequestQueryTargets.map((target) => ({
-			queryKey: [
-				"v2-workspaces",
-				"terminal-agents",
-				target.organizationId,
-				target.machineId,
-			] as const,
-			refetchInterval: 10_000,
+			queryKey: terminalAgentsQueryKey(target),
+			refetchInterval: 60_000,
 			enabled: target.hostUrl !== null,
 			queryFn: async () => {
 				if (!target.hostUrl) return [];
@@ -596,6 +612,22 @@ export function useAccessibleV2Workspaces(
 				return client.terminalAgents.list.query();
 			},
 		})),
+	});
+	const terminalAgentKeyByHostUrl = useMemo(
+		() =>
+			new Map(
+				pullRequestQueryTargets.flatMap((target) =>
+					target.hostUrl
+						? [[target.hostUrl, terminalAgentsQueryKey(target)] as const]
+						: [],
+				),
+			),
+		[pullRequestQueryTargets],
+	);
+	useHostAgentEventRefresh({
+		hostUrls: [...terminalAgentKeyByHostUrl.keys()],
+		queryKeyFor: (hostUrl) =>
+			terminalAgentKeyByHostUrl.get(hostUrl) ?? ["v2-workspaces", "none"],
 	});
 	// Batched totals, one query per host (mirrors the PR/agent queries above).
 	// Slower cadence: totals only feed row chips, not the Changes tab.
@@ -608,7 +640,7 @@ export function useAccessibleV2Workspaces(
 				target.machineId,
 			] as const,
 			refetchInterval: 30_000,
-			enabled: target.hostUrl !== null,
+			enabled: includeDiffStats && target.hostUrl !== null,
 			queryFn: async () => {
 				if (!target.hostUrl) return { workspaces: [] };
 				const client = getHostServiceClientByUrl(target.hostUrl);
@@ -657,6 +689,7 @@ export function useAccessibleV2Workspaces(
 					lastEventType: binding.lastEventType,
 					lastEventAt: binding.lastEventAt,
 					lastSeenAt: terminalSeenAt[binding.terminalId],
+					liveChildren: countLiveChildren(binding),
 				});
 				const prev = byWorkspace.get(binding.workspaceId) ?? {
 					status: "idle" as PaneStatus,

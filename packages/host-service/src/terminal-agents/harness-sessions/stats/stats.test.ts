@@ -91,6 +91,40 @@ describe("Claude session stats", () => {
 		expect(stats?.contextMax).toBe(1_000_000);
 	});
 
+	test("keeps the time of the last message the user wrote", () => {
+		const user = (timestamp: string, content: string, extra: object = {}) => ({
+			type: "user",
+			timestamp,
+			message: { content },
+			...extra,
+		});
+		const stats = statsOf("claude", [
+			user("2026-10-20T09:00:00.000Z", "start", { origin: { kind: "human" } }),
+			user("2026-10-20T09:30:00.000Z", "<task-notification>done", {
+				origin: { kind: "task-notification" },
+			}),
+			user("2026-10-20T09:40:00.000Z", "<task-notification>old harness"),
+			user("2026-10-20T09:50:00.000Z", "name the workspace", {
+				promptSource: "sdk",
+			}),
+			user("2026-10-20T09:55:00.000Z", "meta", { isMeta: true }),
+			claudeAssistant("m1", { input_tokens: 1, output_tokens: 1 }),
+		]);
+		expect(stats?.lastPromptAt).toBe(Date.parse("2026-10-20T09:00:00.000Z"));
+	});
+
+	test("reads a prompt without origin as the user's", () => {
+		const stats = statsOf("claude", [
+			{
+				type: "user",
+				timestamp: "2026-10-20T10:00:00.000Z",
+				message: { content: [{ type: "text", text: "fix it" }] },
+			},
+			claudeAssistant("m1", { input_tokens: 1, output_tokens: 1 }),
+		]);
+		expect(stats?.lastPromptAt).toBe(Date.parse("2026-10-20T10:00:00.000Z"));
+	});
+
 	test("has no stats before the first request", () => {
 		expect(
 			statsOf("claude", [{ type: "user", message: { content: "hello" } }]),
@@ -120,6 +154,7 @@ describe("Codex session stats", () => {
 			},
 			{
 				type: "event_msg",
+				timestamp: "2026-10-20T11:00:10.000Z",
 				payload: { type: "user_message", message: "add tests" },
 			},
 			tokenCount(
@@ -151,6 +186,7 @@ describe("Codex session stats", () => {
 			inputTokens: 1_100,
 			cachedInputTokens: 1_900,
 			outputTokens: 130,
+			lastPromptAt: Date.parse("2026-10-20T11:00:10.000Z"),
 		});
 		expect(stats?.costUsd).toBeGreaterThan(0);
 	});

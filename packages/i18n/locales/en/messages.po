@@ -1485,6 +1485,22 @@ msgstr "<0>{0}</0> is not a git repository. Would you like to initialize one?"
 msgid "<0>{0}</0> isn't connected to the Superset relay, so its runs will be skipped. Check its <1>host settings</1>, and make sure relay access is on in Settings > Remote Access on that device."
 msgstr "<0>{0}</0> isn't connected to the Superset relay, so its runs will be skipped. Check its <1>host settings</1>, and make sure relay access is on in Settings > Remote Access on that device."
 
+#. placeholder {0}: counts.active
+msgid "<0>{0}</0> open"
+msgstr "<0>{0}</0> open"
+
+#. placeholder {0}: counts.talkedToday
+msgid "<0>{0}</0> talked to today"
+msgstr "<0>{0}</0> talked to today"
+
+#. placeholder {0}: counts.waiting
+msgid "<0>{0}</0> waiting on you"
+msgstr "<0>{0}</0> waiting on you"
+
+#. placeholder {0}: counts.working
+msgid "<0>{0}</0> working"
+msgstr "<0>{0}</0> working"
+
 msgid "<0>{displayName}</0> is requesting access to your Superset account"
 msgstr "<0>{displayName}</0> is requesting access to your Superset account"
 
@@ -3294,6 +3310,9 @@ msgstr "Back"
 msgid "Back to About"
 msgstr "Back to About"
 
+msgid "Back to automatic"
+msgstr "Back to automatic"
+
 msgid "Back to automations"
 msgstr "Back to automations"
 
@@ -3734,9 +3753,6 @@ msgstr "By authorizing, you allow this application to access your data according
 msgid "By clicking continue, you agree to our <0>Terms of Service</0> and <1>Privacy Policy</1>."
 msgstr "By clicking continue, you agree to our <0>Terms of Service</0> and <1>Privacy Policy</1>."
 
-msgid "By label"
-msgstr "By label"
-
 msgid "By signing in, you agree to our\n"
 "<0>Terms of Service</0> and <1>Privacy Policy</1>"
 msgstr "By signing in, you agree to our\n"
@@ -3747,9 +3763,6 @@ msgstr "By signing in, you agree to our <0>Terms of Service</0> and <1>Privacy P
 
 msgid "by spend"
 msgstr "by spend"
-
-msgid "By status"
-msgstr "By status"
 
 msgid "by tokens"
 msgstr "by tokens"
@@ -5195,6 +5208,9 @@ msgstr "Context used: {compact}"
 msgid "Context window"
 msgstr "Context window"
 
+msgid "Context window used"
+msgstr "Context window used"
+
 msgid "Continue"
 msgstr "Continue"
 
@@ -5265,6 +5281,9 @@ msgstr "Conversation stats"
 
 msgid "Conversation to-dos"
 msgstr "Conversation to-dos"
+
+msgid "Conversations by state"
+msgstr "Conversations by state"
 
 msgid "Convert to draft"
 msgstr "Convert to draft"
@@ -12013,6 +12032,9 @@ msgstr "No agent"
 msgid "No agent conversation in this workspace."
 msgstr "No agent conversation in this workspace."
 
+msgid "No agent conversation is open in these workspaces."
+msgstr "No agent conversation is open in these workspaces."
+
 msgid "No agent conversations yet."
 msgstr "No agent conversations yet."
 
@@ -12340,6 +12362,9 @@ msgstr "No merge method allowed"
 
 msgid "No merged pull requests."
 msgstr "No merged pull requests."
+
+msgid "No message from you"
+msgstr "No message from you"
 
 msgid "No messages yet"
 msgstr "No messages yet"
@@ -12830,6 +12855,9 @@ msgstr "Not today: move it to Later"
 msgctxt "agent status"
 msgid "Not updating"
 msgstr "Not updating"
+
+msgid "Not yet today"
+msgstr "Not yet today"
 
 msgid "Note"
 msgstr "Note"
@@ -17175,6 +17203,9 @@ msgstr "Set project…"
 msgid "Set Run"
 msgstr "Set Run"
 
+msgid "Set state"
+msgstr "Set state"
+
 msgid "Set the state"
 msgstr "Set the state"
 
@@ -18340,6 +18371,9 @@ msgstr "Subagent"
 
 msgid "Subagents"
 msgstr "Subagents"
+
+msgid "Subagents still running"
+msgstr "Subagents still running"
 
 msgid "Subject contains..."
 msgstr "Subject contains..."
@@ -19964,6 +19998,9 @@ msgstr "To check"
 
 msgid "To close"
 msgstr "To close"
+
+msgid "To do"
+msgstr "To do"
 
 msgid "To resume"
 msgstr "To resume"
@@ -21605,6 +21642,12 @@ msgstr "Workspaces"
 msgid "Workspaces are isolated task environments backed by git worktrees."
 msgstr "Workspaces are isolated task environments backed by git worktrees."
 
+msgid "Workspaces by label"
+msgstr "Workspaces by label"
+
+msgid "Workspaces by status"
+msgstr "Workspaces by status"
+
 msgid "Workspaces on this device will show up here."
 msgstr "Workspaces on this device will show up here."
 
@@ -21932,6 +21975,9 @@ msgstr "Your GitHub account cannot reach a repository in this environment"
 
 msgid "Your GitHub link comes from the account you signed in with, so it shows as verified and cannot be edited here."
 msgstr "Your GitHub link comes from the account you signed in with, so it shows as verified and cannot be edited here."
+
+msgid "Your last message to this conversation"
+msgstr "Your last message to this conversation"
 
 msgid "Your last payment failed. Update your payment method to keep Pro."
 msgstr "Your last payment failed. Update your payment method to keep Pro."

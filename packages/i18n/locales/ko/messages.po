@@ -1485,6 +1485,22 @@ msgstr "<0>{0}</0>은(는) git 저장소가 아닙니다. 저장소를 초기화
 msgid "<0>{0}</0> isn't connected to the Superset relay, so its runs will be skipped. Check its <1>host settings</1>, and make sure relay access is on in Settings > Remote Access on that device."
 msgstr "<0>{0}</0>이(가) Superset 릴레이에 연결되어 있지 않아 실행이 건너뛰어집니다. <1>호스트 설정</1>을 확인하고, 해당 기기의 설정 > 원격 액세스에서 릴레이 접근이 켜져 있는지 확인하세요."
 
+#. placeholder {0}: counts.active
+msgid "<0>{0}</0> open"
+msgstr "<0>{0}</0>개 열림"
+
+#. placeholder {0}: counts.talkedToday
+msgid "<0>{0}</0> talked to today"
+msgstr "<0>{0}</0>개 오늘 대화함"
+
+#. placeholder {0}: counts.waiting
+msgid "<0>{0}</0> waiting on you"
+msgstr "<0>{0}</0>개가 당신을 기다림"
+
+#. placeholder {0}: counts.working
+msgid "<0>{0}</0> working"
+msgstr "<0>{0}</0>개 작업 중"
+
 msgid "<0>{displayName}</0> is requesting access to your Superset account"
 msgstr "<0>{displayName}</0>이(가) Superset 계정에 대한 접근을 요청합니다"
 
@@ -3294,6 +3310,9 @@ msgstr "뒤로"
 msgid "Back to About"
 msgstr "소개로 돌아가기"
 
+msgid "Back to automatic"
+msgstr "자동으로 되돌리기"
+
 msgid "Back to automations"
 msgstr "자동화로 돌아가기"
 
@@ -3734,9 +3753,6 @@ msgstr "승인하면 이 애플리케이션이 자체 서비스 약관과 개인
 msgid "By clicking continue, you agree to our <0>Terms of Service</0> and <1>Privacy Policy</1>."
 msgstr "계속을 클릭하면 <0>서비스 약관</0>과 <1>개인정보처리방침</1>에 동의하는 것입니다."
 
-msgid "By label"
-msgstr "라벨별"
-
 msgid "By signing in, you agree to our\n"
 "<0>Terms of Service</0> and <1>Privacy Policy</1>"
 msgstr "로그인하면 다음에 동의하게 됩니다\n"
@@ -3747,9 +3763,6 @@ msgstr "로그인하면 <0>서비스 약관</0>과 <1>개인정보 처리방침<
 
 msgid "by spend"
 msgstr "지출 기준"
-
-msgid "By status"
-msgstr "상태별"
 
 msgid "by tokens"
 msgstr "토큰 기준"
@@ -5195,6 +5208,9 @@ msgstr "사용한 컨텍스트: {compact}"
 msgid "Context window"
 msgstr "컨텍스트 윈도우"
 
+msgid "Context window used"
+msgstr "사용된 컨텍스트 창"
+
 msgid "Continue"
 msgstr "계속"
 
@@ -5265,6 +5281,9 @@ msgstr "대화 통계"
 
 msgid "Conversation to-dos"
 msgstr "대화 할 일"
+
+msgid "Conversations by state"
+msgstr "상태별 대화"
 
 msgid "Convert to draft"
 msgstr "초안으로 전환"
@@ -12013,6 +12032,9 @@ msgstr "에이전트 없음"
 msgid "No agent conversation in this workspace."
 msgstr "이 워크스페이스에 에이전트 대화가 없습니다."
 
+msgid "No agent conversation is open in these workspaces."
+msgstr "이 워크스페이스에 열린 에이전트 대화가 없습니다."
+
 msgid "No agent conversations yet."
 msgstr "아직 에이전트 대화가 없습니다."
 
@@ -12340,6 +12362,9 @@ msgstr "허용된 머지 방식 없음"
 
 msgid "No merged pull requests."
 msgstr "머지된 풀 리퀘스트가 없습니다."
+
+msgid "No message from you"
+msgstr "보낸 메시지 없음"
 
 msgid "No messages yet"
 msgstr "아직 메시지가 없습니다"
@@ -12830,6 +12855,9 @@ msgstr "오늘은 안 함: 나중에로 이동"
 msgctxt "agent status"
 msgid "Not updating"
 msgstr "업데이트 없음"
+
+msgid "Not yet today"
+msgstr "오늘은 아직"
 
 msgid "Note"
 msgstr "참고"
@@ -17175,6 +17203,9 @@ msgstr "프로젝트 설정…"
 msgid "Set Run"
 msgstr "실행 설정"
 
+msgid "Set state"
+msgstr "상태 설정"
+
 msgid "Set the state"
 msgstr "상태 설정"
 
@@ -18340,6 +18371,9 @@ msgstr "서브 에이전트"
 
 msgid "Subagents"
 msgstr "서브 에이전트"
+
+msgid "Subagents still running"
+msgstr "하위 에이전트 실행 중"
 
 msgid "Subject contains..."
 msgstr "제목에 포함..."
@@ -19964,6 +19998,9 @@ msgstr "확인 필요"
 
 msgid "To close"
 msgstr "닫을 것"
+
+msgid "To do"
+msgstr "할 일"
 
 msgid "To resume"
 msgstr "재개할 것"
@@ -21605,6 +21642,12 @@ msgstr "워크스페이스"
 msgid "Workspaces are isolated task environments backed by git worktrees."
 msgstr "워크스페이스는 git worktree를 기반으로 한 격리된 작업 환경입니다."
 
+msgid "Workspaces by label"
+msgstr "레이블별 워크스페이스"
+
+msgid "Workspaces by status"
+msgstr "상태별 워크스페이스"
+
 msgid "Workspaces on this device will show up here."
 msgstr "이 기기의 워크스페이스가 여기에 표시됩니다."
 
@@ -21932,6 +21975,9 @@ msgstr "GitHub 계정이 이 환경의 리포지토리에 접근할 수 없습�
 
 msgid "Your GitHub link comes from the account you signed in with, so it shows as verified and cannot be edited here."
 msgstr "GitHub 링크는 로그인에 사용한 계정에서 가져오므로 확인됨으로 표시되며 여기서는 수정할 수 없습니다."
+
+msgid "Your last message to this conversation"
+msgstr "이 대화에 보낸 마지막 메시지"
 
 msgid "Your last payment failed. Update your payment method to keep Pro."
 msgstr "최근 결제에 실패했습니다. Pro를 유지하려면 결제 수단을 업데이트하세요."

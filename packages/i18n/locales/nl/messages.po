@@ -1485,6 +1485,22 @@ msgstr "<0>{0}</0> is geen git-repository. Wil je er een initialiseren?"
 msgid "<0>{0}</0> isn't connected to the Superset relay, so its runs will be skipped. Check its <1>host settings</1>, and make sure relay access is on in Settings > Remote Access on that device."
 msgstr "<0>{0}</0> is niet verbonden met de Superset-relay, dus de runs worden overgeslagen. Controleer de <1>hostinstellingen</1> en zorg dat relaytoegang aanstaat bij Instellingen > Externe toegang op dat apparaat."
 
+#. placeholder {0}: counts.active
+msgid "<0>{0}</0> open"
+msgstr "<0>{0}</0> open"
+
+#. placeholder {0}: counts.talkedToday
+msgid "<0>{0}</0> talked to today"
+msgstr "<0>{0}</0> vandaag gesproken"
+
+#. placeholder {0}: counts.waiting
+msgid "<0>{0}</0> waiting on you"
+msgstr "<0>{0}</0> wachten op jou"
+
+#. placeholder {0}: counts.working
+msgid "<0>{0}</0> working"
+msgstr "<0>{0}</0> aan het werk"
+
 msgid "<0>{displayName}</0> is requesting access to your Superset account"
 msgstr "<0>{displayName}</0> vraagt toegang tot je Superset-account"
 
@@ -3294,6 +3310,9 @@ msgstr "Terug"
 msgid "Back to About"
 msgstr "Terug naar Over ons"
 
+msgid "Back to automatic"
+msgstr "Terug naar automatisch"
+
 msgid "Back to automations"
 msgstr "Terug naar automatiseringen"
 
@@ -3734,9 +3753,6 @@ msgstr "Door te autoriseren geef je deze applicatie toegang tot je gegevens volg
 msgid "By clicking continue, you agree to our <0>Terms of Service</0> and <1>Privacy Policy</1>."
 msgstr "Door op doorgaan te klikken ga je akkoord met onze <0>servicevoorwaarden</0> en het <1>privacybeleid</1>."
 
-msgid "By label"
-msgstr "Per label"
-
 msgid "By signing in, you agree to our\n"
 "<0>Terms of Service</0> and <1>Privacy Policy</1>"
 msgstr "Door in te loggen ga je akkoord met onze\n"
@@ -3747,9 +3763,6 @@ msgstr "Door in te loggen ga je akkoord met onze <0>servicevoorwaarden</0> en he
 
 msgid "by spend"
 msgstr "op uitgaven"
-
-msgid "By status"
-msgstr "Per status"
 
 msgid "by tokens"
 msgstr "op tokens"
@@ -5195,6 +5208,9 @@ msgstr "Gebruikte context: {compact}"
 msgid "Context window"
 msgstr "Contextvenster"
 
+msgid "Context window used"
+msgstr "Gebruikt contextvenster"
+
 msgid "Continue"
 msgstr "Doorgaan"
 
@@ -5265,6 +5281,9 @@ msgstr "Gespreksstatistieken"
 
 msgid "Conversation to-dos"
 msgstr "Taken van gesprekken"
+
+msgid "Conversations by state"
+msgstr "Gesprekken per status"
 
 msgid "Convert to draft"
 msgstr "Omzetten naar concept"
@@ -12013,6 +12032,9 @@ msgstr "Geen agent"
 msgid "No agent conversation in this workspace."
 msgstr "Geen agentgesprek in deze werkruimte."
 
+msgid "No agent conversation is open in these workspaces."
+msgstr "Geen agentgesprek open in deze workspaces."
+
 msgid "No agent conversations yet."
 msgstr "Nog geen agentgesprekken."
 
@@ -12340,6 +12362,9 @@ msgstr "Geen merge-methode toegestaan"
 
 msgid "No merged pull requests."
 msgstr "Geen gemergede pull requests."
+
+msgid "No message from you"
+msgstr "Geen bericht van jou"
 
 msgid "No messages yet"
 msgstr "Nog geen berichten"
@@ -12830,6 +12855,9 @@ msgstr "Niet vandaag: naar Later verplaatsen"
 msgctxt "agent status"
 msgid "Not updating"
 msgstr "Geen updates"
+
+msgid "Not yet today"
+msgstr "Vandaag nog niet"
 
 msgid "Note"
 msgstr "Opmerking"
@@ -17175,6 +17203,9 @@ msgstr "Project instellen…"
 msgid "Set Run"
 msgstr "Run instellen"
 
+msgid "Set state"
+msgstr "Status instellen"
+
 msgid "Set the state"
 msgstr "Status instellen"
 
@@ -18340,6 +18371,9 @@ msgstr "Subagent"
 
 msgid "Subagents"
 msgstr "Subagents"
+
+msgid "Subagents still running"
+msgstr "Subagents draaien nog"
 
 msgid "Subject contains..."
 msgstr "Onderwerp bevat..."
@@ -19964,6 +19998,9 @@ msgstr "Te controleren"
 
 msgid "To close"
 msgstr "Te sluiten"
+
+msgid "To do"
+msgstr "Te doen"
 
 msgid "To resume"
 msgstr "Te hervatten"
@@ -21605,6 +21642,12 @@ msgstr "Werkruimtes"
 msgid "Workspaces are isolated task environments backed by git worktrees."
 msgstr "Werkruimtes zijn geïsoleerde taakomgevingen op basis van git-worktrees."
 
+msgid "Workspaces by label"
+msgstr "Workspaces per label"
+
+msgid "Workspaces by status"
+msgstr "Workspaces per status"
+
 msgid "Workspaces on this device will show up here."
 msgstr "Werkruimtes op dit apparaat verschijnen hier."
 
@@ -21932,6 +21975,9 @@ msgstr "Je GitHub-account kan een repository van deze omgeving niet bereiken"
 
 msgid "Your GitHub link comes from the account you signed in with, so it shows as verified and cannot be edited here."
 msgstr "Je GitHub-link komt van het account waarmee je bent ingelogd, daarom staat hij als geverifieerd en kun je hem hier niet bewerken."
+
+msgid "Your last message to this conversation"
+msgstr "Je laatste bericht aan dit gesprek"
 
 msgid "Your last payment failed. Update your payment method to keep Pro."
 msgstr "Je laatste betaling is mislukt. Werk je betaalmethode bij om Pro te behouden."

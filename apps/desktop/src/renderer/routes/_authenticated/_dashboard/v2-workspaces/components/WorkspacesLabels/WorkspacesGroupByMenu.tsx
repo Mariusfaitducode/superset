@@ -10,7 +10,7 @@ import {
 	type WorkspacesGroupBy,
 } from "../../stores/workspacesLabelView";
 
-/** Display menu entry: board columns by status (default) or by label. */
+/** Display menu entry: board cards by conversation (default), or workspaces by status or label. */
 export function WorkspacesGroupByMenu() {
 	const groupBy = useWorkspacesLabelViewStore((state) => state.groupBy);
 	const setGroupBy = useWorkspacesLabelViewStore((state) => state.setGroupBy);
@@ -24,11 +24,14 @@ export function WorkspacesGroupByMenu() {
 				value={groupBy}
 				onValueChange={(next) => setGroupBy(next as WorkspacesGroupBy)}
 			>
+				<DropdownMenuRadioItem value="conversation">
+					<Trans>Conversations by state</Trans>
+				</DropdownMenuRadioItem>
 				<DropdownMenuRadioItem value="status">
-					<Trans>By status</Trans>
+					<Trans>Workspaces by status</Trans>
 				</DropdownMenuRadioItem>
 				<DropdownMenuRadioItem value="label">
-					<Trans>By label</Trans>
+					<Trans>Workspaces by label</Trans>
 				</DropdownMenuRadioItem>
 			</DropdownMenuRadioGroup>
 		</>

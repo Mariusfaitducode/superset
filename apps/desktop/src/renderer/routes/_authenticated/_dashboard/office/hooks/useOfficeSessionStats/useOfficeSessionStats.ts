@@ -9,7 +9,7 @@ import {
 import { isMissingProcedureError } from "renderer/lib/isMissingProcedureError";
 import { useHostWorkspaces } from "renderer/routes/_authenticated/providers/HostWorkspacesProvider";
 
-type LiveSessionStats = Awaited<
+export type LiveSessionStats = Awaited<
 	ReturnType<HostServiceClient["terminalAgents"]["liveSessionStats"]["query"]>
 >[number];
 
@@ -21,6 +21,44 @@ export interface OfficeSessionStats {
 }
 
 const hostsWithoutLiveStats = new Set<string>();
+
+export function liveSessionStatsQueryKey(hostUrl: string | null) {
+	return ["office-live-session-stats", hostUrl] as const;
+}
+
+/**
+ * One read per host of every live agent's model, tokens and last prompt.
+ * Shared by the Office and the conversation board. Null on hosts too old to
+ * have `liveSessionStats`; they are not asked again.
+ */
+export function liveSessionStatsQuery(hostUrl: string | null) {
+	return {
+		queryKey: liveSessionStatsQueryKey(hostUrl),
+		queryFn: async (): Promise<LiveSessionStats[] | null> => {
+			if (!hostUrl || hostsWithoutLiveStats.has(hostUrl)) return null;
+			try {
+				return await getHostServiceClientByUrl(
+					hostUrl,
+				).terminalAgents.liveSessionStats.query();
+			} catch (error) {
+				if (!isMissingProcedureError(error)) throw error;
+				hostsWithoutLiveStats.add(hostUrl);
+				return null;
+			}
+		},
+		placeholderData: (previous: LiveSessionStats[] | null | undefined) =>
+			previous,
+		// Tokens grow while agents work; the host answers from a cursor.
+		refetchInterval: 60_000,
+		staleTime: 30_000,
+		retry: hostServiceQueryRetry,
+		retryDelay: hostServiceQueryRetryDelay,
+	};
+}
+
+export function hostKeepsLiveStats(hostUrl: string | null): boolean {
+	return hostUrl !== null && !hostsWithoutLiveStats.has(hostUrl);
+}
 
 /**
  * One read per host of every live agent's model and tokens. Hosts too old to
@@ -43,28 +81,9 @@ export function useOfficeSessionStats(
 	);
 	const results = useQueries({
 		queries: hosts.map(({ hostUrl }) => ({
-			queryKey: ["office-live-session-stats", hostUrl],
+			...liveSessionStatsQuery(hostUrl),
 			enabled:
 				enabled && hostUrl !== null && !hostsWithoutLiveStats.has(hostUrl),
-			queryFn: async (): Promise<LiveSessionStats[] | null> => {
-				if (!hostUrl || hostsWithoutLiveStats.has(hostUrl)) return null;
-				try {
-					return await getHostServiceClientByUrl(
-						hostUrl,
-					).terminalAgents.liveSessionStats.query();
-				} catch (error) {
-					if (!isMissingProcedureError(error)) throw error;
-					hostsWithoutLiveStats.add(hostUrl);
-					return null;
-				}
-			},
-			placeholderData: (previous: LiveSessionStats[] | null | undefined) =>
-				previous,
-			// Tokens grow while agents work; the host answers from a cursor.
-			refetchInterval: 60_000,
-			staleTime: 30_000,
-			retry: hostServiceQueryRetry,
-			retryDelay: hostServiceQueryRetryDelay,
 		})),
 	});
 
