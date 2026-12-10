@@ -599,6 +599,12 @@ msgstr "세션 {0}개를 종료했습니다"
 msgid "{0} subagents and {1} workflow agents, run by {2} open agents. Click to show only those agents."
 msgstr "하위 에이전트 {0}개와 워크플로 에이전트 {1}개, 열린 에이전트 {2}개가 실행 중. 클릭하면 해당 에이전트만 표시합니다."
 
+#. placeholder {0}: counts.subjects
+#. placeholder {1}: counts.waiting
+#. placeholder {2}: counts.working
+msgid "{0} subjects · {1} waiting on you · {2} working"
+msgstr "주제 {0}개 · 나를 기다림 {1}개 · 작업 중 {2}개"
+
 #. placeholder {0}: result.killedCount
 #. placeholder {1}: result.remainingCount
 msgid "{0} terminated, {1} remaining"
@@ -1114,6 +1120,9 @@ msgstr "{kindLabel} 테마"
 
 msgid "{label} in cloud workspaces"
 msgstr "클라우드 워크스페이스의 {label}"
+
+msgid "{late}d late"
+msgstr "{late}일 지연"
 
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
@@ -6406,6 +6415,9 @@ msgstr "청록"
 msgid "Cycle ended"
 msgstr "사이클 종료"
 
+msgid "D-{daysLeft}"
+msgstr "D-{daysLeft}"
+
 msgid "Daemon restarted"
 msgstr "데몬을 다시 시작했습니다"
 
@@ -6481,6 +6493,9 @@ msgstr "비활성화됨"
 
 msgid "Dead"
 msgstr "종료됨"
+
+msgid "Deadline"
+msgstr "마감일"
 
 msgid "Debug"
 msgstr "디버그"
@@ -8612,6 +8627,9 @@ msgstr "포커스"
 msgid "Focus Chat Input"
 msgstr "채팅 입력창 포커스"
 
+msgid "Focus now"
+msgstr "지금 집중할 것"
+
 msgid "Focus only · F adds or removes the selected workspace"
 msgstr "포커스만 · F로 선택 항목 추가/제거"
 
@@ -9114,6 +9132,10 @@ msgstr "허용됨"
 msgid "Graph"
 msgstr "그래프"
 
+msgctxt "sidebar page: map of subjects and conversations"
+msgid "Graph"
+msgstr "그래프"
+
 msgid "Grayscale"
 msgstr "흑백 음영"
 
@@ -9589,6 +9611,9 @@ msgstr "내가 답하지 않은 대기 중 에이전트, 경과 시간:"
 
 msgid "Idle conversations"
 msgstr "유휴 대화"
+
+msgid "Idle workspaces"
+msgstr "유휴 워크스페이스"
 
 msgid "If you're enjoying Superset so far, a GitHub star helps other developers discover it."
 msgstr "지금까지 Superset이 마음에 드셨다면 GitHub 스타가 다른 개발자들이 Superset을 발견하는 데 도움이 됩니다."
@@ -10710,6 +10735,9 @@ msgstr "작업 연결"
 
 msgid "Link this task"
 msgstr "이 작업 연결"
+
+msgid "Linked"
+msgstr "연결됨"
 
 msgid "Linked {slug} to workspace"
 msgstr "{slug}을(를) 워크스페이스에 연결했습니다"
@@ -12600,6 +12628,9 @@ msgstr "상태 없음"
 msgid "No Stripe customer found"
 msgstr "Stripe 고객을 찾을 수 없습니다"
 
+msgid "No subject"
+msgstr "주제 없음"
+
 msgid "no tags"
 msgstr "태그 없음"
 
@@ -12903,6 +12934,9 @@ msgstr "실행 중인 항목 없음"
 
 msgid "Nothing to flag."
 msgstr "특별히 알릴 내용이 없습니다."
+
+msgid "Nothing waits on you: no conversation waiting, no deadline within two weeks, no PR on you."
+msgstr "기다리는 것이 없습니다: 대기 중인 대화도, 2주 내 마감도, 나에게 온 PR도 없습니다."
 
 msgid "Nothing waits on you."
 msgstr "대기 중인 항목이 없습니다."
@@ -13534,6 +13568,9 @@ msgstr "노트 열기"
 
 msgid "Open on GitHub"
 msgstr "GitHub에서 열기"
+
+msgid "Open page"
+msgstr "페이지 열기"
 
 msgid "Open Page in Default Browser"
 msgstr "기본 브라우저에서 페이지 열기"
@@ -14563,6 +14600,9 @@ msgstr "PR URL이 {repoMismatch}과(와) 일치해야 합니다."
 
 msgid "PR URL must match {selectedRepositoryLabel}."
 msgstr "PR URL이 {selectedRepositoryLabel}과(와) 일치해야 합니다."
+
+msgid "PR waiting on you"
+msgstr "나를 기다리는 PR"
 
 msgid "Prediction progress"
 msgstr "예측 진행 상황"
@@ -18375,6 +18415,9 @@ msgstr "서브 에이전트"
 msgid "Subagents still running"
 msgstr "하위 에이전트 실행 중"
 
+msgid "Subject"
+msgstr "주제"
+
 msgid "Subject contains..."
 msgstr "제목에 포함..."
 
@@ -18873,6 +18916,9 @@ msgstr "평소보다 오래 걸리고 있습니다. 화면을 나가도 계속 �
 
 msgid "Talk to Superset"
 msgstr "Superset에 문의하기"
+
+msgid "Talked to today"
+msgstr "오늘 대화함"
 
 msgid "Tap anything on the page to comment on it"
 msgstr "페이지의 아무 곳이나 탭하여 댓글을 남기세요"
@@ -19950,6 +19996,9 @@ msgstr "스레드를 찾을 수 없습니다"
 
 msgid "Three steps · touches packages/ui and apps/desktop"
 msgstr "3단계 · packages/ui와 apps/desktop을 수정"
+
+msgid "Ticket"
+msgstr "티켓"
 
 #. placeholder {0}: name || ticket.url
 msgid "Ticket (closed): {0}"
@@ -21117,6 +21166,10 @@ msgstr "리뷰어 또는 CI 대기, 가장 오래 기다린 순"
 msgid "Waiting on you"
 msgstr "나를 기다리는 중"
 
+#. placeholder {0}: formatCompactRelativeTime(Math.min(item.since, now), now)
+msgid "Waiting on you for {0}"
+msgstr "{0} 동안 나를 기다림"
+
 msgid "Waiting since {waitingSince}"
 msgstr "{waitingSince}부터 대기 중"
 
@@ -21978,6 +22031,10 @@ msgstr "GitHub 링크는 로그인에 사용한 계정에서 가져오므로 확
 
 msgid "Your last message to this conversation"
 msgstr "이 대화에 보낸 마지막 메시지"
+
+#. placeholder {0}: formatCompactRelativeTime( Math.min(card.lastPromptAt, now), now, )
+msgid "Your last message: {0}"
+msgstr "내 마지막 메시지: {0}"
 
 msgid "Your last payment failed. Update your payment method to keep Pro."
 msgstr "최근 결제에 실패했습니다. Pro를 유지하려면 결제 수단을 업데이트하세요."

@@ -599,6 +599,12 @@ msgstr "{0} sessões encerradas"
 msgid "{0} subagents and {1} workflow agents, run by {2} open agents. Click to show only those agents."
 msgstr "{0} subagentes e {1} agentes de fluxo, iniciados por {2} agentes abertos. Clique para mostrar só esses agentes."
 
+#. placeholder {0}: counts.subjects
+#. placeholder {1}: counts.waiting
+#. placeholder {2}: counts.working
+msgid "{0} subjects · {1} waiting on you · {2} working"
+msgstr "{0} assuntos · {1} esperando por você · {2} trabalhando"
+
 #. placeholder {0}: result.killedCount
 #. placeholder {1}: result.remainingCount
 msgid "{0} terminated, {1} remaining"
@@ -1114,6 +1120,9 @@ msgstr "Tema {kindLabel}"
 
 msgid "{label} in cloud workspaces"
 msgstr "{label} em áreas de trabalho na nuvem"
+
+msgid "{late}d late"
+msgstr "{late} d de atraso"
 
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
@@ -6406,6 +6415,9 @@ msgstr "Ciano"
 msgid "Cycle ended"
 msgstr "Ciclo encerrado"
 
+msgid "D-{daysLeft}"
+msgstr "D-{daysLeft}"
+
 msgid "Daemon restarted"
 msgstr "Daemon reiniciado"
 
@@ -6481,6 +6493,9 @@ msgstr "Desativado"
 
 msgid "Dead"
 msgstr "Encerrado"
+
+msgid "Deadline"
+msgstr "Prazo"
 
 msgid "Debug"
 msgstr "Depuração"
@@ -8612,6 +8627,9 @@ msgstr "Foco"
 msgid "Focus Chat Input"
 msgstr "Focar o campo do chat"
 
+msgid "Focus now"
+msgstr "Foco agora"
+
 msgid "Focus only · F adds or removes the selected workspace"
 msgstr "Só foco · F adiciona ou remove o workspace selecionado"
 
@@ -9114,6 +9132,10 @@ msgstr "Concedida"
 msgid "Graph"
 msgstr "Grafo"
 
+msgctxt "sidebar page: map of subjects and conversations"
+msgid "Graph"
+msgstr "Grafo"
+
 msgid "Grayscale"
 msgstr "Escala de cinza"
 
@@ -9589,6 +9611,9 @@ msgstr "Agentes ociosos sem resposta minha há"
 
 msgid "Idle conversations"
 msgstr "Conversas inativas"
+
+msgid "Idle workspaces"
+msgstr "Workspaces inativos"
 
 msgid "If you're enjoying Superset so far, a GitHub star helps other developers discover it."
 msgstr "Se você está curtindo o Superset até aqui, uma estrela no GitHub ajuda outras pessoas a descobri-lo."
@@ -10710,6 +10735,9 @@ msgstr "Vincular tarefa"
 
 msgid "Link this task"
 msgstr "Vincular esta tarefa"
+
+msgid "Linked"
+msgstr "Vinculados"
 
 msgid "Linked {slug} to workspace"
 msgstr "{slug} vinculada à área de trabalho"
@@ -12600,6 +12628,9 @@ msgstr "Sem status"
 msgid "No Stripe customer found"
 msgstr "Nenhum cliente Stripe encontrado"
 
+msgid "No subject"
+msgstr "Sem assunto"
+
 msgid "no tags"
 msgstr "sem tags"
 
@@ -12903,6 +12934,9 @@ msgstr "Nada em execução"
 
 msgid "Nothing to flag."
 msgstr "Nada a sinalizar."
+
+msgid "Nothing waits on you: no conversation waiting, no deadline within two weeks, no PR on you."
+msgstr "Nada espera por você: nenhuma conversa esperando, nenhum prazo em duas semanas, nenhum PR com você."
 
 msgid "Nothing waits on you."
 msgstr "Nada aguarda você."
@@ -13534,6 +13568,9 @@ msgstr "Abrir notas"
 
 msgid "Open on GitHub"
 msgstr "Abrir no GitHub"
+
+msgid "Open page"
+msgstr "Abrir página"
 
 msgid "Open Page in Default Browser"
 msgstr "Abrir a página no navegador padrão"
@@ -14563,6 +14600,9 @@ msgstr "A URL do PR precisa corresponder a {repoMismatch}."
 
 msgid "PR URL must match {selectedRepositoryLabel}."
 msgstr "A URL do PR precisa corresponder a {selectedRepositoryLabel}."
+
+msgid "PR waiting on you"
+msgstr "PR esperando por você"
 
 msgid "Prediction progress"
 msgstr "Progresso da previsão"
@@ -18375,6 +18415,9 @@ msgstr "Subagentes"
 msgid "Subagents still running"
 msgstr "Subagentes ainda em execução"
 
+msgid "Subject"
+msgstr "Assunto"
+
 msgid "Subject contains..."
 msgstr "O assunto contém..."
 
@@ -18873,6 +18916,9 @@ msgstr "Está demorando mais que o normal. Continua rodando mesmo se você sair.
 
 msgid "Talk to Superset"
 msgstr "Fale com o Superset"
+
+msgid "Talked to today"
+msgstr "Conversou hoje"
 
 msgid "Tap anything on the page to comment on it"
 msgstr "Toque em qualquer elemento da página para comentar"
@@ -19950,6 +19996,9 @@ msgstr "Thread não encontrada"
 
 msgid "Three steps · touches packages/ui and apps/desktop"
 msgstr "Três passos · mexe em packages/ui e apps/desktop"
+
+msgid "Ticket"
+msgstr "Ticket"
 
 #. placeholder {0}: name || ticket.url
 msgid "Ticket (closed): {0}"
@@ -21117,6 +21166,10 @@ msgstr "Aguardando revisores ou CI, espera mais longa primeiro"
 msgid "Waiting on you"
 msgstr "Esperando você"
 
+#. placeholder {0}: formatCompactRelativeTime(Math.min(item.since, now), now)
+msgid "Waiting on you for {0}"
+msgstr "Esperando por você há {0}"
+
 msgid "Waiting since {waitingSince}"
 msgstr "Aguardando desde {waitingSince}"
 
@@ -21978,6 +22031,10 @@ msgstr "Seu link do GitHub vem da conta com que você entrou, por isso aparece c
 
 msgid "Your last message to this conversation"
 msgstr "Sua última mensagem para esta conversa"
+
+#. placeholder {0}: formatCompactRelativeTime( Math.min(card.lastPromptAt, now), now, )
+msgid "Your last message: {0}"
+msgstr "Sua última mensagem: {0}"
 
 msgid "Your last payment failed. Update your payment method to keep Pro."
 msgstr "Seu último pagamento falhou. Atualize sua forma de pagamento para manter o Pro."

@@ -599,6 +599,12 @@ msgstr "{0} sessies beëindigd"
 msgid "{0} subagents and {1} workflow agents, run by {2} open agents. Click to show only those agents."
 msgstr "{0} subagents en {1} workflow-agents, gestart door {2} open agents. Klik om alleen die agents te tonen."
 
+#. placeholder {0}: counts.subjects
+#. placeholder {1}: counts.waiting
+#. placeholder {2}: counts.working
+msgid "{0} subjects · {1} waiting on you · {2} working"
+msgstr "{0} onderwerpen · {1} wachten op jou · {2} bezig"
+
 #. placeholder {0}: result.killedCount
 #. placeholder {1}: result.remainingCount
 msgid "{0} terminated, {1} remaining"
@@ -1114,6 +1120,9 @@ msgstr "{kindLabel} thema"
 
 msgid "{label} in cloud workspaces"
 msgstr "{label} in cloudwerkruimtes"
+
+msgid "{late}d late"
+msgstr "{late} d te laat"
 
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
@@ -6406,6 +6415,9 @@ msgstr "Cyaan"
 msgid "Cycle ended"
 msgstr "Cyclus afgelopen"
 
+msgid "D-{daysLeft}"
+msgstr "D-{daysLeft}"
+
 msgid "Daemon restarted"
 msgstr "Daemon herstart"
 
@@ -6481,6 +6493,9 @@ msgstr "Gedeactiveerd"
 
 msgid "Dead"
 msgstr "Dood"
+
+msgid "Deadline"
+msgstr "Deadline"
 
 msgid "Debug"
 msgstr "Debug"
@@ -8612,6 +8627,9 @@ msgstr "Focus"
 msgid "Focus Chat Input"
 msgstr "Chatinvoer focussen"
 
+msgid "Focus now"
+msgstr "Nu focussen"
+
 msgid "Focus only · F adds or removes the selected workspace"
 msgstr "Alleen focus · F zet de gekozen workspace erin of eruit"
 
@@ -9114,6 +9132,10 @@ msgstr "Verleend"
 msgid "Graph"
 msgstr "Graaf"
 
+msgctxt "sidebar page: map of subjects and conversations"
+msgid "Graph"
+msgstr "Graaf"
+
 msgid "Grayscale"
 msgstr "Grijstinten"
 
@@ -9589,6 +9611,9 @@ msgstr "Inactieve agents zonder antwoord van mij sinds"
 
 msgid "Idle conversations"
 msgstr "Inactieve gesprekken"
+
+msgid "Idle workspaces"
+msgstr "Inactieve workspaces"
 
 msgid "If you're enjoying Superset so far, a GitHub star helps other developers discover it."
 msgstr "Als Superset je tot nu toe bevalt, helpt een GitHub-ster andere ontwikkelaars het te ontdekken."
@@ -10710,6 +10735,9 @@ msgstr "Taak koppelen"
 
 msgid "Link this task"
 msgstr "Deze taak koppelen"
+
+msgid "Linked"
+msgstr "Gekoppeld"
 
 msgid "Linked {slug} to workspace"
 msgstr "{slug} gekoppeld aan werkruimte"
@@ -12600,6 +12628,9 @@ msgstr "Geen status"
 msgid "No Stripe customer found"
 msgstr "Geen Stripe-klant gevonden"
 
+msgid "No subject"
+msgstr "Geen onderwerp"
+
 msgid "no tags"
 msgstr "geen tags"
 
@@ -12903,6 +12934,9 @@ msgstr "Er draait niets"
 
 msgid "Nothing to flag."
 msgstr "Niets te melden."
+
+msgid "Nothing waits on you: no conversation waiting, no deadline within two weeks, no PR on you."
+msgstr "Niets wacht op jou: geen wachtend gesprek, geen deadline binnen twee weken, geen PR bij jou."
 
 msgid "Nothing waits on you."
 msgstr "Niets wacht op jou."
@@ -13534,6 +13568,9 @@ msgstr "Notities openen"
 
 msgid "Open on GitHub"
 msgstr "Openen op GitHub"
+
+msgid "Open page"
+msgstr "Pagina openen"
 
 msgid "Open Page in Default Browser"
 msgstr "Pagina openen in standaardbrowser"
@@ -14563,6 +14600,9 @@ msgstr "PR-URL moet overeenkomen met {repoMismatch}."
 
 msgid "PR URL must match {selectedRepositoryLabel}."
 msgstr "PR-URL moet overeenkomen met {selectedRepositoryLabel}."
+
+msgid "PR waiting on you"
+msgstr "PR wacht op jou"
 
 msgid "Prediction progress"
 msgstr "Voortgang van de voorspelling"
@@ -18375,6 +18415,9 @@ msgstr "Subagents"
 msgid "Subagents still running"
 msgstr "Subagents draaien nog"
 
+msgid "Subject"
+msgstr "Onderwerp"
+
 msgid "Subject contains..."
 msgstr "Onderwerp bevat..."
 
@@ -18873,6 +18916,9 @@ msgstr "Duurt langer dan gewoonlijk. Het gaat door als je weggaat."
 
 msgid "Talk to Superset"
 msgstr "Praat met Superset"
+
+msgid "Talked to today"
+msgstr "Vandaag gesproken"
 
 msgid "Tap anything on the page to comment on it"
 msgstr "Tik op iets op de pagina om erop te reageren"
@@ -19950,6 +19996,9 @@ msgstr "Thread niet gevonden"
 
 msgid "Three steps · touches packages/ui and apps/desktop"
 msgstr "Drie stappen · raakt packages/ui en apps/desktop"
+
+msgid "Ticket"
+msgstr "Ticket"
 
 #. placeholder {0}: name || ticket.url
 msgid "Ticket (closed): {0}"
@@ -21117,6 +21166,10 @@ msgstr "Wacht op reviewers of CI, langste wachttijd eerst"
 msgid "Waiting on you"
 msgstr "Wacht op jou"
 
+#. placeholder {0}: formatCompactRelativeTime(Math.min(item.since, now), now)
+msgid "Waiting on you for {0}"
+msgstr "Wacht al {0} op jou"
+
 msgid "Waiting since {waitingSince}"
 msgstr "Wacht sinds {waitingSince}"
 
@@ -21978,6 +22031,10 @@ msgstr "Je GitHub-link komt van het account waarmee je bent ingelogd, daarom sta
 
 msgid "Your last message to this conversation"
 msgstr "Je laatste bericht aan dit gesprek"
+
+#. placeholder {0}: formatCompactRelativeTime( Math.min(card.lastPromptAt, now), now, )
+msgid "Your last message: {0}"
+msgstr "Je laatste bericht: {0}"
 
 msgid "Your last payment failed. Update your payment method to keep Pro."
 msgstr "Je laatste betaling is mislukt. Werk je betaalmethode bij om Pro te behouden."

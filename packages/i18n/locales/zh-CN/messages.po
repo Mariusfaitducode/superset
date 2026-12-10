@@ -599,6 +599,12 @@ msgstr "已终止{0}个会话"
 msgid "{0} subagents and {1} workflow agents, run by {2} open agents. Click to show only those agents."
 msgstr "{0} 个子代理和 {1} 个工作流代理,由 {2} 个打开的代理运行。点击只显示这些代理。"
 
+#. placeholder {0}: counts.subjects
+#. placeholder {1}: counts.waiting
+#. placeholder {2}: counts.working
+msgid "{0} subjects · {1} waiting on you · {2} working"
+msgstr "{0} 个主题 · {1} 个在等你 · {2} 个进行中"
+
 #. placeholder {0}: result.killedCount
 #. placeholder {1}: result.remainingCount
 msgid "{0} terminated, {1} remaining"
@@ -1114,6 +1120,9 @@ msgstr "{kindLabel}主题"
 
 msgid "{label} in cloud workspaces"
 msgstr "云端工作区中的{label}"
+
+msgid "{late}d late"
+msgstr "逾期 {late} 天"
 
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
@@ -6406,6 +6415,9 @@ msgstr "青色"
 msgid "Cycle ended"
 msgstr "周期结束"
 
+msgid "D-{daysLeft}"
+msgstr "还剩 {daysLeft} 天"
+
 msgid "Daemon restarted"
 msgstr "守护进程已重启"
 
@@ -6481,6 +6493,9 @@ msgstr "已停用"
 
 msgid "Dead"
 msgstr "已终止"
+
+msgid "Deadline"
+msgstr "截止日期"
 
 msgid "Debug"
 msgstr "调试"
@@ -8612,6 +8627,9 @@ msgstr "专注"
 msgid "Focus Chat Input"
 msgstr "聚焦聊天输入框"
 
+msgid "Focus now"
+msgstr "当前重点"
+
 msgid "Focus only · F adds or removes the selected workspace"
 msgstr "仅专注 · 按 F 加入或移出所选工作区"
 
@@ -9114,6 +9132,10 @@ msgstr "已授予"
 msgid "Graph"
 msgstr "图"
 
+msgctxt "sidebar page: map of subjects and conversations"
+msgid "Graph"
+msgstr "图谱"
+
 msgid "Grayscale"
 msgstr "灰度"
 
@@ -9589,6 +9611,9 @@ msgstr "我未回复的空闲智能体，已超过"
 
 msgid "Idle conversations"
 msgstr "空闲对话"
+
+msgid "Idle workspaces"
+msgstr "空闲工作区"
 
 msgid "If you're enjoying Superset so far, a GitHub star helps other developers discover it."
 msgstr "如果你觉得Superset还不错，一个GitHub星标能帮助更多开发者发现它。"
@@ -10710,6 +10735,9 @@ msgstr "关联任务"
 
 msgid "Link this task"
 msgstr "关联此任务"
+
+msgid "Linked"
+msgstr "关联"
 
 msgid "Linked {slug} to workspace"
 msgstr "已将{slug}关联到工作区"
@@ -12600,6 +12628,9 @@ msgstr "无状态"
 msgid "No Stripe customer found"
 msgstr "未找到Stripe客户"
 
+msgid "No subject"
+msgstr "无主题"
+
 msgid "no tags"
 msgstr "无标签"
 
@@ -12903,6 +12934,9 @@ msgstr "没有正在运行的内容"
 
 msgid "Nothing to flag."
 msgstr "没有需要提醒的内容。"
+
+msgid "Nothing waits on you: no conversation waiting, no deadline within two weeks, no PR on you."
+msgstr "没有在等你的事：没有等待中的对话，两周内没有截止日期，也没有等你处理的 PR。"
 
 msgid "Nothing waits on you."
 msgstr "没有等待你处理的事项。"
@@ -13534,6 +13568,9 @@ msgstr "打开笔记"
 
 msgid "Open on GitHub"
 msgstr "在GitHub上打开"
+
+msgid "Open page"
+msgstr "打开页面"
 
 msgid "Open Page in Default Browser"
 msgstr "在默认浏览器中打开页面"
@@ -14563,6 +14600,9 @@ msgstr "PR的URL必须匹配{repoMismatch}。"
 
 msgid "PR URL must match {selectedRepositoryLabel}."
 msgstr "PR的URL必须匹配{selectedRepositoryLabel}。"
+
+msgid "PR waiting on you"
+msgstr "等你处理的 PR"
 
 msgid "Prediction progress"
 msgstr "预测阅读进度"
@@ -18375,6 +18415,9 @@ msgstr "子智能体"
 msgid "Subagents still running"
 msgstr "子智能体仍在运行"
 
+msgid "Subject"
+msgstr "主题"
+
 msgid "Subject contains..."
 msgstr "主题包含..."
 
@@ -18873,6 +18916,9 @@ msgstr "比平时久一些。你离开后它也会继续。"
 
 msgid "Talk to Superset"
 msgstr "联系Superset"
+
+msgid "Talked to today"
+msgstr "今天聊过"
 
 msgid "Tap anything on the page to comment on it"
 msgstr "点按页面上的任意元素即可评论"
@@ -19950,6 +19996,9 @@ msgstr "未找到讨论串"
 
 msgid "Three steps · touches packages/ui and apps/desktop"
 msgstr "三个步骤 · 涉及packages/ui和apps/desktop"
+
+msgid "Ticket"
+msgstr "工单"
 
 #. placeholder {0}: name || ticket.url
 msgid "Ticket (closed): {0}"
@@ -21117,6 +21166,10 @@ msgstr "等待审查者或 CI，等待最久的在前"
 msgid "Waiting on you"
 msgstr "等你处理"
 
+#. placeholder {0}: formatCompactRelativeTime(Math.min(item.since, now), now)
+msgid "Waiting on you for {0}"
+msgstr "已等你 {0}"
+
 msgid "Waiting since {waitingSince}"
 msgstr "自 {waitingSince} 起等待"
 
@@ -21978,6 +22031,10 @@ msgstr "你的 GitHub 链接来自登录所用的账号，因此显示为已验�
 
 msgid "Your last message to this conversation"
 msgstr "你发给此会话的最后一条消息"
+
+#. placeholder {0}: formatCompactRelativeTime( Math.min(card.lastPromptAt, now), now, )
+msgid "Your last message: {0}"
+msgstr "你的最后一条消息：{0}"
 
 msgid "Your last payment failed. Update your payment method to keep Pro."
 msgstr "上次付款失败。请更新支付方式以继续使用 Pro。"

@@ -24,7 +24,6 @@ import {
 	liveSessionStatsQuery,
 	liveSessionStatsQueryKey,
 } from "renderer/routes/_authenticated/_dashboard/office/hooks/useOfficeSessionStats";
-import type { AccessibleV2Workspace } from "renderer/routes/_authenticated/_dashboard/v2-workspaces/hooks/useAccessibleV2Workspaces";
 import { useCollections } from "renderer/routes/_authenticated/providers/CollectionsProvider";
 import { useHostWorkspaces } from "renderer/routes/_authenticated/providers/HostWorkspacesProvider";
 import { useSidebarPreference } from "renderer/stores/sidebar-preferences";
@@ -64,6 +63,16 @@ function flatten<T>(results: Array<{ data?: T[] | null }>): T[] {
 	return results.flatMap((result) => result.data ?? []);
 }
 
+/** The fields the board reads from a workspace, whichever list it comes from. */
+export interface BoardSourceWorkspace {
+	id: string;
+	name: string;
+	hostId: string;
+	archivedAt?: unknown;
+	projectName?: string | null;
+	projectIconUrl?: string | null;
+}
+
 export interface ConversationBoardData {
 	cards: ConversationCard[];
 	/** False until every host answered once: only then may the board say "empty". */
@@ -77,7 +86,7 @@ export interface ConversationBoardData {
  * rather than a poll: an agent's change reaches the board in ~150 ms.
  */
 export function useConversationBoard(
-	workspaces: readonly AccessibleV2Workspace[],
+	workspaces: readonly BoardSourceWorkspace[],
 ): ConversationBoardData {
 	const { cache } = useHostWorkspaces();
 	const queryClient = useQueryClient();
@@ -96,8 +105,8 @@ export function useConversationBoard(
 				id: workspace.id,
 				name: workspace.name,
 				hostId: workspace.hostId,
-				projectName: workspace.projectName,
-				projectIconUrl: workspace.projectIconUrl,
+				projectName: workspace.projectName ?? null,
+				projectIconUrl: workspace.projectIconUrl ?? null,
 			});
 		}
 		return { boardWorkspaces, hostUrlById };

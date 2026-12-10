@@ -18,6 +18,8 @@ export interface PullRequestProject {
 	notionUrl?: string | null;
 	/** Mirrors the Notion project's Status; the user keeps it in step. */
 	status?: ProjectStatus | null;
+	/** The date the project is due, `YYYY-MM-DD`, in local time. */
+	deadline?: string | null;
 }
 
 /** The statuses of the Notion "Projects" database, in its order. */
@@ -33,6 +35,16 @@ export type ProjectStatus = (typeof PROJECT_STATUSES)[number];
 
 export function isProjectStatus(value: unknown): value is ProjectStatus {
 	return PROJECT_STATUSES.includes(value as ProjectStatus);
+}
+
+/** A `YYYY-MM-DD` date, or null for anything else. */
+export function normalizeDeadline(value: unknown): string | null {
+	if (typeof value !== "string") return null;
+	const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim());
+	if (!match) return null;
+	const [, year, month, day] = match.map(Number);
+	const date = new Date(year as number, (month as number) - 1, day);
+	return date.getMonth() === (month as number) - 1 ? value.trim() : null;
 }
 
 /** A Notion page URL, or null for anything else. */

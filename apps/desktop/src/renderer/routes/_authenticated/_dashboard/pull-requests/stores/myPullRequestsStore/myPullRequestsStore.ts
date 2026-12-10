@@ -10,6 +10,7 @@ import {
 import {
 	DEFAULT_PULL_REQUEST_PROJECTS,
 	isProjectStatus,
+	normalizeDeadline,
 	normalizeNotionUrl,
 	OTHER_PROJECT_ID,
 	type ProjectStatus,
@@ -60,6 +61,8 @@ interface MyPullRequestsState extends MyPullRequestFilters {
 	/** Null or an empty text unlinks it; anything not a Notion URL is ignored. */
 	setProjectNotionUrl: (id: string, url: string | null) => void;
 	setProjectStatus: (id: string, status: ProjectStatus | null) => void;
+	/** Null clears it; anything not a `YYYY-MM-DD` date is ignored. */
+	setProjectDeadline: (id: string, deadline: string | null) => void;
 	/** null puts the PR back under its rules. */
 	movePullRequestToProject: (key: string, projectId: string | null) => void;
 }
@@ -136,6 +139,7 @@ function migrateProjects(value: unknown): PullRequestProject[] {
 			pullRequests: stringList(raw.pullRequests).slice(0, MAX_RULES),
 			notionUrl,
 			status,
+			deadline: normalizeDeadline(raw.deadline),
 		});
 	}
 	return projects;
@@ -281,6 +285,16 @@ export const useMyPullRequestsStore = create<MyPullRequestsState>()(
 						project.id === id ? { ...project, status } : project,
 					),
 				})),
+			setProjectDeadline: (id, deadline) =>
+				set((state) => {
+					const next = deadline === null ? null : normalizeDeadline(deadline);
+					if (deadline !== null && next === null) return {};
+					return {
+						projects: state.projects.map((project) =>
+							project.id === id ? { ...project, deadline: next } : project,
+						),
+					};
+				}),
 			movePullRequestToProject: (key, projectId) =>
 				set((state) => {
 					const { [key]: _previous, ...rest } = state.projectMoves;

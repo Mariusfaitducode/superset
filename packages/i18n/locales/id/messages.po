@@ -599,6 +599,12 @@ msgstr "{0} sesi dihentikan"
 msgid "{0} subagents and {1} workflow agents, run by {2} open agents. Click to show only those agents."
 msgstr "{0} subagen dan {1} agen alur kerja, dijalankan oleh {2} agen terbuka. Klik untuk menampilkan agen tersebut saja."
 
+#. placeholder {0}: counts.subjects
+#. placeholder {1}: counts.waiting
+#. placeholder {2}: counts.working
+msgid "{0} subjects · {1} waiting on you · {2} working"
+msgstr "{0} topik · {1} menunggumu · {2} bekerja"
+
 #. placeholder {0}: result.killedCount
 #. placeholder {1}: result.remainingCount
 msgid "{0} terminated, {1} remaining"
@@ -1114,6 +1120,9 @@ msgstr "Tema {kindLabel}"
 
 msgid "{label} in cloud workspaces"
 msgstr "{label} di workspace cloud"
+
+msgid "{late}d late"
+msgstr "terlambat {late} h"
 
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
@@ -6406,6 +6415,9 @@ msgstr "Sian"
 msgid "Cycle ended"
 msgstr "Siklus berakhir"
 
+msgid "D-{daysLeft}"
+msgstr "H-{daysLeft}"
+
 msgid "Daemon restarted"
 msgstr "Daemon dimulai ulang"
 
@@ -6481,6 +6493,9 @@ msgstr "Dinonaktifkan"
 
 msgid "Dead"
 msgstr "Mati"
+
+msgid "Deadline"
+msgstr "Tenggat"
 
 msgid "Debug"
 msgstr "Debug"
@@ -8612,6 +8627,9 @@ msgstr "Fokus"
 msgid "Focus Chat Input"
 msgstr "Fokus ke Input Chat"
 
+msgid "Focus now"
+msgstr "Fokus sekarang"
+
 msgid "Focus only · F adds or removes the selected workspace"
 msgstr "Hanya fokus · F menambah atau mengeluarkan workspace terpilih"
 
@@ -9114,6 +9132,10 @@ msgstr "Diberikan"
 msgid "Graph"
 msgstr "Grafik"
 
+msgctxt "sidebar page: map of subjects and conversations"
+msgid "Graph"
+msgstr "Graf"
+
 msgid "Grayscale"
 msgstr "Skala abu-abu"
 
@@ -9589,6 +9611,9 @@ msgstr "Agen idle yang belum saya jawab selama"
 
 msgid "Idle conversations"
 msgstr "Percakapan tidak aktif"
+
+msgid "Idle workspaces"
+msgstr "Workspace tidak aktif"
 
 msgid "If you're enjoying Superset so far, a GitHub star helps other developers discover it."
 msgstr "Kalau sejauh ini Anda menikmati Superset, satu star GitHub membantu developer lain menemukannya."
@@ -10710,6 +10735,9 @@ msgstr "Tautkan tugas"
 
 msgid "Link this task"
 msgstr "Tautkan tugas ini"
+
+msgid "Linked"
+msgstr "Tertaut"
 
 msgid "Linked {slug} to workspace"
 msgstr "{slug} ditautkan ke workspace"
@@ -12600,6 +12628,9 @@ msgstr "Tanpa status"
 msgid "No Stripe customer found"
 msgstr "Tidak ada pelanggan Stripe yang ditemukan"
 
+msgid "No subject"
+msgstr "Tanpa topik"
+
 msgid "no tags"
 msgstr "tanpa tag"
 
@@ -12903,6 +12934,9 @@ msgstr "Tidak ada yang berjalan"
 
 msgid "Nothing to flag."
 msgstr "Tidak ada yang perlu ditandai."
+
+msgid "Nothing waits on you: no conversation waiting, no deadline within two weeks, no PR on you."
+msgstr "Tidak ada yang menunggumu: tidak ada percakapan menunggu, tidak ada tenggat dalam dua minggu, tidak ada PR untukmu."
 
 msgid "Nothing waits on you."
 msgstr "Tidak ada yang menunggu Anda."
@@ -13534,6 +13568,9 @@ msgstr "Buka catatan"
 
 msgid "Open on GitHub"
 msgstr "Buka di GitHub"
+
+msgid "Open page"
+msgstr "Buka halaman"
 
 msgid "Open Page in Default Browser"
 msgstr "Buka Halaman di Browser Bawaan"
@@ -14563,6 +14600,9 @@ msgstr "URL PR harus cocok dengan {repoMismatch}."
 
 msgid "PR URL must match {selectedRepositoryLabel}."
 msgstr "URL PR harus cocok dengan {selectedRepositoryLabel}."
+
+msgid "PR waiting on you"
+msgstr "PR menunggumu"
 
 msgid "Prediction progress"
 msgstr "Progres prediksi"
@@ -18375,6 +18415,9 @@ msgstr "Subagen"
 msgid "Subagents still running"
 msgstr "Subagen masih berjalan"
 
+msgid "Subject"
+msgstr "Topik"
+
 msgid "Subject contains..."
 msgstr "Subjek mengandung..."
 
@@ -18873,6 +18916,9 @@ msgstr "Lebih lama dari biasanya. Prosesnya tetap jalan kalau Anda keluar."
 
 msgid "Talk to Superset"
 msgstr "Bicara dengan Superset"
+
+msgid "Talked to today"
+msgstr "Diajak bicara hari ini"
 
 msgid "Tap anything on the page to comment on it"
 msgstr "Ketuk apa saja di halaman untuk mengomentarinya"
@@ -19950,6 +19996,9 @@ msgstr "Thread tidak ditemukan"
 
 msgid "Three steps · touches packages/ui and apps/desktop"
 msgstr "Tiga langkah · menyentuh packages/ui dan apps/desktop"
+
+msgid "Ticket"
+msgstr "Tiket"
 
 #. placeholder {0}: name || ticket.url
 msgid "Ticket (closed): {0}"
@@ -21117,6 +21166,10 @@ msgstr "Menunggu reviewer atau CI, tunggu terlama dulu"
 msgid "Waiting on you"
 msgstr "Menunggu Anda"
 
+#. placeholder {0}: formatCompactRelativeTime(Math.min(item.since, now), now)
+msgid "Waiting on you for {0}"
+msgstr "Menunggumu selama {0}"
+
 msgid "Waiting since {waitingSince}"
 msgstr "Menunggu sejak {waitingSince}"
 
@@ -21978,6 +22031,10 @@ msgstr "Tautan GitHub Anda berasal dari akun yang Anda gunakan untuk masuk, jadi
 
 msgid "Your last message to this conversation"
 msgstr "Pesan terakhirmu ke percakapan ini"
+
+#. placeholder {0}: formatCompactRelativeTime( Math.min(card.lastPromptAt, now), now, )
+msgid "Your last message: {0}"
+msgstr "Pesan terakhirmu: {0}"
 
 msgid "Your last payment failed. Update your payment method to keep Pro."
 msgstr "Pembayaran terakhir Anda gagal. Perbarui metode pembayaran untuk mempertahankan Pro."

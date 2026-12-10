@@ -599,6 +599,12 @@ msgstr "{0} oturum sonlandırıldı"
 msgid "{0} subagents and {1} workflow agents, run by {2} open agents. Click to show only those agents."
 msgstr "{0} alt ajan ve {1} iş akışı ajanı, {2} açık ajan tarafından çalıştırılıyor. Yalnızca bu ajanları göstermek için tıklayın."
 
+#. placeholder {0}: counts.subjects
+#. placeholder {1}: counts.waiting
+#. placeholder {2}: counts.working
+msgid "{0} subjects · {1} waiting on you · {2} working"
+msgstr "{0} konu · {1} seni bekliyor · {2} çalışıyor"
+
 #. placeholder {0}: result.killedCount
 #. placeholder {1}: result.remainingCount
 msgid "{0} terminated, {1} remaining"
@@ -1114,6 +1120,9 @@ msgstr "{kindLabel} tema"
 
 msgid "{label} in cloud workspaces"
 msgstr "Bulut çalışma alanlarında {label}"
+
+msgid "{late}d late"
+msgstr "{late} g gecikti"
 
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
@@ -6406,6 +6415,9 @@ msgstr "Camgöbeği"
 msgid "Cycle ended"
 msgstr "Döngü sona erdi"
 
+msgid "D-{daysLeft}"
+msgstr "G-{daysLeft}"
+
 msgid "Daemon restarted"
 msgstr "Daemon yeniden başlatıldı"
 
@@ -6481,6 +6493,9 @@ msgstr "Devre dışı"
 
 msgid "Dead"
 msgstr "Ölü"
+
+msgid "Deadline"
+msgstr "Son tarih"
 
 msgid "Debug"
 msgstr "Hata ayıklama"
@@ -8612,6 +8627,9 @@ msgstr "Odak"
 msgid "Focus Chat Input"
 msgstr "Sohbet girişine odaklan"
 
+msgid "Focus now"
+msgstr "Şimdi odaklan"
+
 msgid "Focus only · F adds or removes the selected workspace"
 msgstr "Yalnızca odak · F seçileni ekler veya çıkarır"
 
@@ -9114,6 +9132,10 @@ msgstr "Verildi"
 msgid "Graph"
 msgstr "Grafik"
 
+msgctxt "sidebar page: map of subjects and conversations"
+msgid "Graph"
+msgstr "Grafik"
+
 msgid "Grayscale"
 msgstr "Gri Tonlama"
 
@@ -9589,6 +9611,9 @@ msgstr "Yanıt vermediğim boştaki ajanlar, süre:"
 
 msgid "Idle conversations"
 msgstr "Boştaki konuşmalar"
+
+msgid "Idle workspaces"
+msgstr "Boşta workspace'ler"
 
 msgid "If you're enjoying Superset so far, a GitHub star helps other developers discover it."
 msgstr "Superset'ten şimdiye kadar memnunsanız, bir GitHub yıldızı diğer geliştiricilerin onu keşfetmesine yardımcı olur."
@@ -10710,6 +10735,9 @@ msgstr "Görev bağla"
 
 msgid "Link this task"
 msgstr "Bu görevi bağla"
+
+msgid "Linked"
+msgstr "Bağlantılı"
 
 msgid "Linked {slug} to workspace"
 msgstr "{slug} çalışma alanına bağlandı"
@@ -12600,6 +12628,9 @@ msgstr "Durum yok"
 msgid "No Stripe customer found"
 msgstr "Stripe müşterisi bulunamadı"
 
+msgid "No subject"
+msgstr "Konu yok"
+
 msgid "no tags"
 msgstr "etiket yok"
 
@@ -12903,6 +12934,9 @@ msgstr "Çalışan bir şey yok"
 
 msgid "Nothing to flag."
 msgstr "Bildirilecek bir şey yok."
+
+msgid "Nothing waits on you: no conversation waiting, no deadline within two weeks, no PR on you."
+msgstr "Seni bekleyen bir şey yok: bekleyen konuşma yok, iki hafta içinde son tarih yok, sende PR yok."
 
 msgid "Nothing waits on you."
 msgstr "Sizi bekleyen bir şey yok."
@@ -13534,6 +13568,9 @@ msgstr "Notları aç"
 
 msgid "Open on GitHub"
 msgstr "GitHub'da aç"
+
+msgid "Open page"
+msgstr "Sayfayı aç"
 
 msgid "Open Page in Default Browser"
 msgstr "Sayfayı varsayılan tarayıcıda aç"
@@ -14563,6 +14600,9 @@ msgstr "PR URL'si {repoMismatch} ile eşleşmeli."
 
 msgid "PR URL must match {selectedRepositoryLabel}."
 msgstr "PR URL'si {selectedRepositoryLabel} ile eşleşmeli."
+
+msgid "PR waiting on you"
+msgstr "Seni bekleyen PR"
 
 msgid "Prediction progress"
 msgstr "Tahmin ilerlemesi"
@@ -18375,6 +18415,9 @@ msgstr "Alt ajanlar"
 msgid "Subagents still running"
 msgstr "Alt ajanlar hâlâ çalışıyor"
 
+msgid "Subject"
+msgstr "Konu"
+
 msgid "Subject contains..."
 msgstr "Konu şunu içerir..."
 
@@ -18873,6 +18916,9 @@ msgstr "Normalden uzun sürüyor. Ayrılsanız da devam eder."
 
 msgid "Talk to Superset"
 msgstr "Superset ile konuşun"
+
+msgid "Talked to today"
+msgstr "Bugün konuşuldu"
 
 msgid "Tap anything on the page to comment on it"
 msgstr "Yorum yapmak için sayfadaki herhangi bir yere dokun"
@@ -19950,6 +19996,9 @@ msgstr "Konu bulunamadı"
 
 msgid "Three steps · touches packages/ui and apps/desktop"
 msgstr "Üç adım · packages/ui ve apps/desktop dizinlerine dokunur"
+
+msgid "Ticket"
+msgstr "Bilet"
 
 #. placeholder {0}: name || ticket.url
 msgid "Ticket (closed): {0}"
@@ -21117,6 +21166,10 @@ msgstr "İnceleyici veya CI bekleniyor, en uzun bekleyen önce"
 msgid "Waiting on you"
 msgstr "Seni bekliyor"
 
+#. placeholder {0}: formatCompactRelativeTime(Math.min(item.since, now), now)
+msgid "Waiting on you for {0}"
+msgstr "{0} süredir seni bekliyor"
+
 msgid "Waiting since {waitingSince}"
 msgstr "{waitingSince} tarihinden beri bekliyor"
 
@@ -21978,6 +22031,10 @@ msgstr "GitHub bağlantın oturum açtığın hesaptan gelir, bu yüzden doğrul
 
 msgid "Your last message to this conversation"
 msgstr "Bu konuşmaya son mesajın"
+
+#. placeholder {0}: formatCompactRelativeTime( Math.min(card.lastPromptAt, now), now, )
+msgid "Your last message: {0}"
+msgstr "Son mesajın: {0}"
 
 msgid "Your last payment failed. Update your payment method to keep Pro."
 msgstr "Son ödemeniz başarısız oldu. Pro'yu sürdürmek için ödeme yönteminizi güncelleyin."

@@ -22,6 +22,7 @@ export const SIDEBAR_NAV_ITEMS = [
 	"gitGraph",
 	"insights",
 	"office",
+	"graph",
 	"usage",
 	"pages",
 	"notes",
@@ -44,6 +45,10 @@ export const NAV_ITEM_LABEL: Record<SidebarNavItemId, MessageDescriptor> = {
 	gitGraph: msg`Git graph`,
 	insights: msg`Insights`,
 	office: msg`Office`,
+	graph: msg({
+		message: "Graph",
+		context: "sidebar page: map of subjects and conversations",
+	}),
 	usage: msg`Usage`,
 	pages: msg`Pages`,
 	notes: msg`Notes`,

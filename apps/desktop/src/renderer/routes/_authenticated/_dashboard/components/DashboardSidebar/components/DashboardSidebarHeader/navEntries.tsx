@@ -15,6 +15,7 @@ import {
 	LuGitGraph,
 	LuInbox,
 	LuLayers,
+	LuNetwork,
 	LuPuzzle,
 	LuServer,
 	LuStickyNote,
@@ -76,6 +77,7 @@ type SimplePageRoute =
 	| "/git-graph"
 	| "/insights"
 	| "/office"
+	| "/graph"
 	| "/relais"
 	| "/hosts";
 
@@ -284,6 +286,10 @@ function useOfficeTarget(): SidebarNavTarget {
 	return { ...useRoutePage("/office"), available: true };
 }
 
+function useGraphTarget(): SidebarNavTarget {
+	return { ...useRoutePage("/graph"), available: true };
+}
+
 function usePluginsTarget(): SidebarNavTarget {
 	const page = useRoutePage("/plugins");
 	return { ...page, available: usePluginsEnabled() };
@@ -357,6 +363,12 @@ export const SIDEBAR_NAV_ENTRIES: SidebarNavEntry[] = [
 		icon: LuBuilding2,
 		thinStroke: true,
 		useTarget: useOfficeTarget,
+	},
+	{
+		id: "graph",
+		icon: LuNetwork,
+		thinStroke: true,
+		useTarget: useGraphTarget,
 	},
 	{ id: "usage", icon: LuGauge, thinStroke: true, useTarget: useUsageTarget },
 	{

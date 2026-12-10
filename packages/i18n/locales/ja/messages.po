@@ -599,6 +599,12 @@ msgstr "{0}件のセッションを終了しました"
 msgid "{0} subagents and {1} workflow agents, run by {2} open agents. Click to show only those agents."
 msgstr "サブエージェント {0} 件とワークフローエージェント {1} 件(開いているエージェント {2} 件が実行中)。クリックでそのエージェントだけを表示します。"
 
+#. placeholder {0}: counts.subjects
+#. placeholder {1}: counts.waiting
+#. placeholder {2}: counts.working
+msgid "{0} subjects · {1} waiting on you · {2} working"
+msgstr "{0} 件のテーマ · {1} 件があなた待ち · {2} 件が作業中"
+
 #. placeholder {0}: result.killedCount
 #. placeholder {1}: result.remainingCount
 msgid "{0} terminated, {1} remaining"
@@ -1114,6 +1120,9 @@ msgstr "{kindLabel}テーマ"
 
 msgid "{label} in cloud workspaces"
 msgstr "クラウドワークスペースでの{label}"
+
+msgid "{late}d late"
+msgstr "{late} 日超過"
 
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
@@ -6406,6 +6415,9 @@ msgstr "シアン"
 msgid "Cycle ended"
 msgstr "サイクル終了"
 
+msgid "D-{daysLeft}"
+msgstr "あと {daysLeft} 日"
+
 msgid "Daemon restarted"
 msgstr "デーモンを再起動しました"
 
@@ -6481,6 +6493,9 @@ msgstr "無効化済み"
 
 msgid "Dead"
 msgstr "停止"
+
+msgid "Deadline"
+msgstr "期限"
 
 msgid "Debug"
 msgstr "デバッグ"
@@ -8612,6 +8627,9 @@ msgstr "フォーカス"
 msgid "Focus Chat Input"
 msgstr "チャット入力にフォーカス"
 
+msgid "Focus now"
+msgstr "今注目すべきこと"
+
 msgid "Focus only · F adds or removes the selected workspace"
 msgstr "フォーカスのみ · F で選択中を追加・解除"
 
@@ -9114,6 +9132,10 @@ msgstr "許可済み"
 msgid "Graph"
 msgstr "グラフ"
 
+msgctxt "sidebar page: map of subjects and conversations"
+msgid "Graph"
+msgstr "グラフ"
+
 msgid "Grayscale"
 msgstr "グレイスケール"
 
@@ -9589,6 +9611,9 @@ msgstr "自分が返信していないアイドル状態のエージェント、
 
 msgid "Idle conversations"
 msgstr "アイドル状態の会話"
+
+msgid "Idle workspaces"
+msgstr "アイドルのワークスペース"
 
 msgid "If you're enjoying Superset so far, a GitHub star helps other developers discover it."
 msgstr "Supersetを気に入っていただけたら、GitHubスターが他の開発者の発見につながります。"
@@ -10710,6 +10735,9 @@ msgstr "タスクをリンク"
 
 msgid "Link this task"
 msgstr "このタスクをリンク"
+
+msgid "Linked"
+msgstr "リンク"
 
 msgid "Linked {slug} to workspace"
 msgstr "{slug}をワークスペースにリンクしました"
@@ -12600,6 +12628,9 @@ msgstr "状態なし"
 msgid "No Stripe customer found"
 msgstr "Stripeの顧客が見つかりません"
 
+msgid "No subject"
+msgstr "テーマなし"
+
 msgid "no tags"
 msgstr "タグなし"
 
@@ -12903,6 +12934,9 @@ msgstr "実行中のものはありません"
 
 msgid "Nothing to flag."
 msgstr "特に報告することはありません。"
+
+msgid "Nothing waits on you: no conversation waiting, no deadline within two weeks, no PR on you."
+msgstr "あなたを待っているものはありません: 待機中の会話も、2 週間以内の期限も、あなた宛ての PR もありません。"
 
 msgid "Nothing waits on you."
 msgstr "あなた待ちのものはありません。"
@@ -13534,6 +13568,9 @@ msgstr "ノートを開く"
 
 msgid "Open on GitHub"
 msgstr "GitHubで開く"
+
+msgid "Open page"
+msgstr "ページを開く"
 
 msgid "Open Page in Default Browser"
 msgstr "ページを既定のブラウザで開く"
@@ -14563,6 +14600,9 @@ msgstr "PRのURLは{repoMismatch}と一致する必要があります。"
 
 msgid "PR URL must match {selectedRepositoryLabel}."
 msgstr "PRのURLは{selectedRepositoryLabel}と一致する必要があります。"
+
+msgid "PR waiting on you"
+msgstr "あなた待ちの PR"
 
 msgid "Prediction progress"
 msgstr "予測の進捗"
@@ -18375,6 +18415,9 @@ msgstr "サブエージェント"
 msgid "Subagents still running"
 msgstr "サブエージェントが実行中"
 
+msgid "Subject"
+msgstr "テーマ"
+
 msgid "Subject contains..."
 msgstr "件名に含む..."
 
@@ -18873,6 +18916,9 @@ msgstr "いつもより時間がかかっています。画面を離れても処
 
 msgid "Talk to Superset"
 msgstr "Supersetに相談する"
+
+msgid "Talked to today"
+msgstr "今日話した"
 
 msgid "Tap anything on the page to comment on it"
 msgstr "ページ上の要素をタップしてコメントできます"
@@ -19950,6 +19996,9 @@ msgstr "スレッドが見つかりません"
 
 msgid "Three steps · touches packages/ui and apps/desktop"
 msgstr "3ステップ · packages/uiとapps/desktopに変更"
+
+msgid "Ticket"
+msgstr "チケット"
 
 #. placeholder {0}: name || ticket.url
 msgid "Ticket (closed): {0}"
@@ -21117,6 +21166,10 @@ msgstr "レビュアーまたは CI 待ち、待ち時間の長い順"
 msgid "Waiting on you"
 msgstr "あなたを待っています"
 
+#. placeholder {0}: formatCompactRelativeTime(Math.min(item.since, now), now)
+msgid "Waiting on you for {0}"
+msgstr "{0} あなたを待っています"
+
 msgid "Waiting since {waitingSince}"
 msgstr "{waitingSince} から待機中"
 
@@ -21978,6 +22031,10 @@ msgstr "GitHub のリンクはサインインしたアカウントから取得�
 
 msgid "Your last message to this conversation"
 msgstr "この会話へのあなたの最後のメッセージ"
+
+#. placeholder {0}: formatCompactRelativeTime( Math.min(card.lastPromptAt, now), now, )
+msgid "Your last message: {0}"
+msgstr "あなたの最後のメッセージ: {0}"
 
 msgid "Your last payment failed. Update your payment method to keep Pro."
 msgstr "前回の支払いに失敗しました。Pro を継続するには支払い方法を更新してください。"

@@ -99,6 +99,23 @@ describe("projects", () => {
 		expect(useMyPullRequestsStore.getState().projects[0]?.notionUrl).toBe(null);
 	});
 
+	it("sets a real date as deadline, keeps it on reload, and clears it", () => {
+		const store = useMyPullRequestsStore.getState();
+		store.addProject("Alpha");
+		store.setProjectDeadline("alpha", "2026-02-30");
+		expect(useMyPullRequestsStore.getState().projects[0]?.deadline).toBe(
+			undefined,
+		);
+		store.setProjectDeadline("alpha", "2026-12-24");
+		const saved = useMyPullRequestsStore.getState().projects;
+		expect(saved[0]?.deadline).toBe("2026-12-24");
+		expect(
+			migrateMyPullRequestsState({ projects: saved }).projects[0]?.deadline,
+		).toBe("2026-12-24");
+		store.setProjectDeadline("alpha", null);
+		expect(useMyPullRequestsStore.getState().projects[0]?.deadline).toBe(null);
+	});
+
 	it("adds projects with unique ids and reorders them", () => {
 		const store = useMyPullRequestsStore.getState();
 		store.addProject(" 21 CFR pt 11 ");
