@@ -86,7 +86,7 @@ export function FocusGraphView() {
 	}, [graph]);
 
 	return (
-		<div className="flex h-full min-h-0 flex-col">
+		<div className="flex h-full min-h-0 w-full flex-1 flex-col overflow-hidden">
 			<PageHeader
 				className="border-b border-border"
 				contentClassName="gap-3"
