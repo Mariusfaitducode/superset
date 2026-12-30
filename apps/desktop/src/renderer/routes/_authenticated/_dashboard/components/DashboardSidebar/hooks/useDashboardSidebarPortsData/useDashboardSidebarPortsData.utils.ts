@@ -1,5 +1,5 @@
-import { buildHostRoutingKey } from "@superset/shared/host-routing";
 import type { PortChangedPayload } from "@superset/workspace-client";
+import { remoteHostUrl } from "renderer/lib/remote-host-url";
 import type { DetectedPort } from "shared/types";
 import type { DashboardSidebarWorkspaceHostType } from "../../types";
 
@@ -163,7 +163,7 @@ export function deriveHostPortQueryTargets({
 
 		const hostUrl = isLocal
 			? activeHostUrl
-			: `${relayUrl}/hosts/${buildHostRoutingKey(host.organizationId, host.machineId)}`;
+			: remoteHostUrl(relayUrl, host.organizationId, host.machineId);
 		if (!hostUrl) return [];
 
 		return [

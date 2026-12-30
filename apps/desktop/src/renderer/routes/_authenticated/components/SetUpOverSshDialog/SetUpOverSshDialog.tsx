@@ -15,6 +15,7 @@ import { useEffect, useRef, useState } from "react";
 import { LuCheck, LuTriangleAlert } from "react-icons/lu";
 import { useActiveOrganizationId } from "renderer/hooks/useActiveOrganizationId";
 import { cloudTrpc } from "renderer/lib/cloud-trpc";
+import { electronTrpc } from "renderer/lib/electron-trpc";
 import { CommandTerminal } from "renderer/routes/_authenticated/components/CommandTerminal";
 import {
 	buildHostsAddCommand,
@@ -22,7 +23,14 @@ import {
 } from "./utils/buildHostsAddCommand";
 import { parseOnlineHostId } from "./utils/parseOnlineHostId";
 
-type Phase = "form" | "running" | "success" | "failed";
+type Phase =
+	| "form"
+	| "connecting"
+	| "connect-failed"
+	| "connected"
+	| "running"
+	| "success"
+	| "failed";
 
 interface SetUpOverSshDialogProps {
 	open: boolean;
@@ -43,6 +51,7 @@ export function SetUpOverSshDialog({
 		null,
 	);
 	const [hostId, setHostId] = useState<string | null>(null);
+	const connect = electronTrpc.sshHosts.add.useMutation();
 	const outputRef = useRef("");
 	const terminalBoxRef = useRef<HTMLDivElement>(null);
 
@@ -56,9 +65,26 @@ export function SetUpOverSshDialog({
 	const trimmed = target.trim();
 	const canStart = isValidSshTarget(trimmed) && organizationId !== null;
 	const running = phase === "running";
+	const busy = running || phase === "connecting";
+	const done = phase === "connected" || phase === "success";
 
-	const start = () => {
-		if (!canStart || running) return;
+	// A machine whose Superset already runs only needs a tunnel. Installing is
+	// a separate choice: it would put a second host beside an open app.
+	const connectToRunning = async () => {
+		if (!canStart || busy) return;
+		setRun(null);
+		setPhase("connecting");
+		try {
+			const { machineId } = await connect.mutateAsync({ target: trimmed });
+			setHostId(machineId);
+			setPhase("connected");
+		} catch {
+			setPhase("connect-failed");
+		}
+	};
+
+	const install = () => {
+		if (!canStart || busy) return;
 		outputRef.current = "";
 		setHostId(null);
 		setRun((prev) => ({
@@ -90,6 +116,11 @@ export function SetUpOverSshDialog({
 	};
 
 	const openHost = async () => {
+		if (phase === "connected" && hostId) {
+			onOpenChange(false);
+			navigate({ to: "/hosts", search: { host: hostId } });
+			return;
+		}
 		await cloudUtils.host.roster.invalidate();
 		onOpenChange(false);
 		if (hostId) {
@@ -102,12 +133,12 @@ export function SetUpOverSshDialog({
 			open={open}
 			modal
 			onOpenChange={(next) => {
-				if (!running) onOpenChange(next);
+				if (!busy) onOpenChange(next);
 			}}
 		>
 			<DialogContent
 				className="gap-3 sm:max-w-[752px]"
-				showCloseButton={!running}
+				showCloseButton={!busy}
 				onEscapeKeyDown={(event) => {
 					if (running) event.preventDefault();
 				}}
@@ -124,8 +155,9 @@ export function SetUpOverSshDialog({
 					</DialogTitle>
 					<DialogDescription>
 						<Trans>
-							Installs Superset on a machine you can reach with ssh, signs
-							Superset in to your account, and keeps it running as a service.
+							Connects to a machine you can reach with ssh. If Superset is open
+							there, its agents show up here. Otherwise you can install it as a
+							service.
 						</Trans>
 					</DialogDescription>
 				</DialogHeader>
@@ -133,7 +165,8 @@ export function SetUpOverSshDialog({
 					className="flex items-center gap-2"
 					onSubmit={(event) => {
 						event.preventDefault();
-						start();
+						if (phase === "failed") install();
+						else void connectToRunning();
 					}}
 				>
 					<Input
@@ -145,7 +178,7 @@ export function SetUpOverSshDialog({
 								"user@host, ssh://user@host:2222, or an ssh config alias",
 						})}
 						aria-label={t({ message: "SSH destination" })}
-						disabled={running || phase === "success"}
+						disabled={busy || done}
 						className="font-mono"
 					/>
 					{running ? (
@@ -160,20 +193,43 @@ export function SetUpOverSshDialog({
 						>
 							<Trans>Cancel</Trans>
 						</Button>
-					) : phase === "success" ? (
+					) : done ? (
 						<Button key="open-host" type="button" onClick={openHost}>
 							<Trans>Open host</Trans>
 						</Button>
 					) : (
-						<Button key="submit" type="submit" disabled={!canStart}>
-							{phase === "failed" ? (
+						<Button key="submit" type="submit" disabled={!canStart || busy}>
+							{phase === "failed" || phase === "connect-failed" ? (
 								<Trans>Retry</Trans>
 							) : (
-								<Trans>Set up</Trans>
+								<Trans>Connect</Trans>
 							)}
 						</Button>
 					)}
 				</form>
+				{phase === "connecting" && (
+					<div className="flex min-h-11 items-center gap-2.5 rounded-md bg-muted/40 px-3.5 text-sm text-muted-foreground">
+						<Spinner className="size-3.5 shrink-0" />
+						<Trans>Connecting…</Trans>
+					</div>
+				)}
+				{phase === "connect-failed" && (
+					<div className="flex min-h-11 items-center gap-2.5 rounded-md border bg-muted/40 px-3.5 py-2.5 text-sm">
+						<LuTriangleAlert className="size-3.5 shrink-0 text-destructive" />
+						<span className="min-w-0 flex-1 cursor-text select-text break-words">
+							{connect.error?.message}
+						</span>
+						<Button size="sm" variant="outline" onClick={install}>
+							<Trans>Install Superset there</Trans>
+						</Button>
+					</div>
+				)}
+				{phase === "connected" && (
+					<div className="flex min-h-11 items-center gap-2.5 rounded-md border bg-muted/40 px-3.5 text-sm">
+						<LuCheck className="size-3.5 shrink-0 text-emerald-500" />
+						<Trans>Connected.</Trans>
+					</div>
+				)}
 				{running && (
 					<div className="flex min-h-11 items-center gap-2.5 rounded-md bg-muted/40 px-3.5 text-sm text-muted-foreground">
 						<Spinner className="size-3.5 shrink-0" />
@@ -196,7 +252,7 @@ export function SetUpOverSshDialog({
 						<Trans>Setup stopped. The reason is in the output below.</Trans>
 					</div>
 				)}
-				{phase !== "form" && run && (
+				{run && (
 					<div
 						ref={terminalBoxRef}
 						className={cn(

@@ -10,12 +10,14 @@ import {
 	LuMoon,
 	LuPower,
 	LuSettings2,
+	LuUnplug,
 } from "react-icons/lu";
 import {
 	useOpenNewSessionForHost,
 	useOpenNewWorkspaceForHost,
 } from "renderer/hooks/useOpenNewWorkspace";
 import { useV2AgentConfigs } from "renderer/hooks/useV2AgentConfigs";
+import { electronTrpc } from "renderer/lib/electron-trpc";
 import { useHostAgentActions } from "renderer/routes/_authenticated/_dashboard/hosts/hooks/useHostAgentActions";
 import {
 	type HostsAgents,
@@ -39,6 +41,9 @@ interface HostPanelProps {
 export function HostPanel({ host, data }: HostPanelProps) {
 	const { t } = useLingui();
 	const [wakeOpen, setWakeOpen] = useState(false);
+	const { data: sshHosts } = electronTrpc.sshHosts.list.useQuery();
+	const sshHost = sshHosts?.find((ssh) => ssh.machineId === host.machineId);
+	const disconnect = electronTrpc.sshHosts.remove.useMutation();
 	const [showQuiet, setShowQuiet] = useState(false);
 	const hostUrl = host.isOnline ? data.hostUrlOf(host.machineId) : null;
 	const canAct = hostUrl !== null;
@@ -108,25 +113,39 @@ export function HostPanel({ host, data }: HostPanelProps) {
 				/>
 				<h2 className="truncate font-medium text-base">{host.name}</h2>
 				<span className="text-muted-foreground text-xs">
-					{host.isLocal && t({ message: "This device" })}
-					{host.isLocal && " · "}
+					{host.isLocal && host.isRegistered && (
+						<>{t({ message: "This device" })} · </>
+					)}
 					{host.isOnline ? t({ message: "Online" }) : t({ message: "Offline" })}
 				</span>
 				<div className="ml-auto flex items-center gap-1.5">{newButtons}</div>
-				<Button
-					asChild
-					size="sm"
-					variant="ghost"
-					className="h-7 gap-1.5 text-xs"
-				>
-					<Link
-						to="/settings/hosts/$hostId"
-						params={{ hostId: host.machineId }}
+				{sshHost && (
+					<Button
+						size="sm"
+						variant="ghost"
+						className="h-7 gap-1.5 text-xs"
+						onClick={() => disconnect.mutate({ target: sshHost.target })}
 					>
-						<LuSettings2 className="size-3.5" />
-						<Trans>Host settings</Trans>
-					</Link>
-				</Button>
+						<LuUnplug className="size-3.5" />
+						<Trans>Disconnect</Trans>
+					</Button>
+				)}
+				{host.isRegistered && (
+					<Button
+						asChild
+						size="sm"
+						variant="ghost"
+						className="h-7 gap-1.5 text-xs"
+					>
+						<Link
+							to="/settings/hosts/$hostId"
+							params={{ hostId: host.machineId }}
+						>
+							<LuSettings2 className="size-3.5" />
+							<Trans>Host settings</Trans>
+						</Link>
+					</Button>
+				)}
 			</div>
 
 			{!host.isOnline && (
@@ -137,16 +156,23 @@ export function HostPanel({ host, data }: HostPanelProps) {
 							This host is offline, so its agents can't be read or started. The
 							workspaces below are the last ones it reported.
 						</Trans>
+						{sshHost?.error && (
+							<span className="mt-1 block cursor-text select-text font-mono text-xs">
+								{sshHost.error}
+							</span>
+						)}
 					</span>
-					<Button
-						size="sm"
-						variant="outline"
-						className="gap-1.5"
-						onClick={() => setWakeOpen(true)}
-					>
-						<LuPower className="size-3.5" />
-						<Trans>Wake</Trans>
-					</Button>
+					{!sshHost && (
+						<Button
+							size="sm"
+							variant="outline"
+							className="gap-1.5"
+							onClick={() => setWakeOpen(true)}
+						>
+							<LuPower className="size-3.5" />
+							<Trans>Wake</Trans>
+						</Button>
+					)}
 				</div>
 			)}
 

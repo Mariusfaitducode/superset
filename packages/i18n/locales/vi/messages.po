@@ -5108,6 +5108,9 @@ msgstr "Đã kết nối, nhưng Microsoft Graph từ chối các đăng ký th�
 msgid "Connected, but your Microsoft account could not be linked. Triggers by \"Me\" will not match until you reconnect."
 msgstr "Đã kết nối, nhưng không liên kết được tài khoản Microsoft của bạn. Các trigger theo \"Tôi\" sẽ không khớp cho đến khi bạn kết nối lại."
 
+msgid "Connected."
+msgstr "Đã kết nối."
+
 msgid "Connected. Sign-in was cancelled, so triggers by \"Me\" will not match your Teams account until you reconnect."
 msgstr "Đã kết nối. Việc đăng nhập bị hủy nên các trigger theo \"Tôi\" sẽ không khớp với tài khoản Teams của bạn cho đến khi bạn kết nối lại."
 
@@ -5162,6 +5165,9 @@ msgstr "Trình kết nối có rủi ro"
 
 msgid "Connects for your whole team."
 msgstr "Kết nối cho toàn bộ nhóm của bạn."
+
+msgid "Connects to a machine you can reach with ssh. If Superset is open there, its agents show up here. Otherwise you can install it as a service."
+msgstr "Kết nối với máy bạn truy cập được bằng ssh. Nếu Superset đang mở ở đó, các tác nhân của nó sẽ hiện tại đây. Nếu không, bạn có thể cài đặt nó dưới dạng dịch vụ."
 
 msgid "Connects your account. Teammates connect their own."
 msgstr "Kết nối tài khoản của bạn. Đồng nghiệp kết nối tài khoản riêng của họ."
@@ -9947,6 +9953,9 @@ msgstr "Cài đặt plugin"
 msgid "Install Superset MCP in your client"
 msgstr "Cài Superset MCP vào client của bạn"
 
+msgid "Install Superset there"
+msgstr "Cài đặt Superset trên đó"
+
 msgid "Install the desktop app"
 msgstr "Cài ứng dụng máy tính"
 
@@ -9971,9 +9980,6 @@ msgstr "Cài đặt qua"
 
 msgid "Installing..."
 msgstr "Đang cài đặt..."
-
-msgid "Installs Superset on a machine you can reach with ssh, signs Superset in to your account, and keeps it running as a service."
-msgstr "Cài Superset lên một máy bạn truy cập được bằng ssh, đăng nhập Superset vào tài khoản của bạn và giữ Superset chạy như một dịch vụ."
 
 msgid "Instructions"
 msgstr "Hướng dẫn"

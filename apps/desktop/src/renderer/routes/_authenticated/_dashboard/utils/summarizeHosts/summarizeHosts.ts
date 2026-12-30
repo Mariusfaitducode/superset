@@ -1,3 +1,4 @@
+import type { ListedHost } from "renderer/routes/_authenticated/_dashboard/utils/withThisDevice";
 import type { PaneStatus } from "shared/tabs-types";
 
 export interface HostAgentCounts {
@@ -7,16 +8,13 @@ export interface HostAgentCounts {
 	idle: number;
 }
 
-export interface HostSummary {
-	machineId: string;
-	name: string;
-	isOnline: boolean;
+export interface HostSummary extends ListedHost {
 	isLocal: boolean;
 	counts: HostAgentCounts;
 }
 
 interface SummarizeHostsInput {
-	hosts: ReadonlyArray<{ machineId: string; name: string; isOnline: boolean }>;
+	hosts: readonly ListedHost[];
 	localMachineId: string | null;
 	workspaces: ReadonlyArray<{ id: string; hostId: string }>;
 	/** `workspaceId → terminalId → agent status`, one entry per agent. */
@@ -63,6 +61,7 @@ export function summarizeHosts({
 			machineId: host.machineId,
 			name: host.name,
 			isOnline: host.isOnline,
+			isRegistered: host.isRegistered,
 			isLocal: host.machineId === localMachineId,
 			counts: byHost.get(host.machineId) ?? emptyCounts(),
 		}),

@@ -5108,6 +5108,9 @@ msgstr "Připojeno, ale Microsoft Graph odmítl odběry oznámení."
 msgid "Connected, but your Microsoft account could not be linked. Triggers by \"Me\" will not match until you reconnect."
 msgstr "Připojeno, ale váš účet Microsoft se nepodařilo propojit. Spouštěče „Já“ nebudou odpovídat, dokud se znovu nepřipojíte."
 
+msgid "Connected."
+msgstr "Připojeno."
+
 msgid "Connected. Sign-in was cancelled, so triggers by \"Me\" will not match your Teams account until you reconnect."
 msgstr "Připojeno. Přihlášení bylo zrušeno, takže spouštěče „Já“ nebudou odpovídat vašemu účtu Teams, dokud se znovu nepřipojíte."
 
@@ -5162,6 +5165,9 @@ msgstr "Konektory přinášejí riziko"
 
 msgid "Connects for your whole team."
 msgstr "Připojuje se pro celý váš tým."
+
+msgid "Connects to a machine you can reach with ssh. If Superset is open there, its agents show up here. Otherwise you can install it as a service."
+msgstr "Připojí se k počítači dostupnému přes ssh. Pokud je tam Superset otevřený, jeho agenti se zobrazí zde. Jinak ho můžete nainstalovat jako službu."
 
 msgid "Connects your account. Teammates connect their own."
 msgstr "Připojí váš účet. Kolegové si připojí vlastní."
@@ -9947,6 +9953,9 @@ msgstr "Nainstalovat plugin"
 msgid "Install Superset MCP in your client"
 msgstr "Nainstalujte Superset MCP do svého klienta"
 
+msgid "Install Superset there"
+msgstr "Nainstalovat tam Superset"
+
 msgid "Install the desktop app"
 msgstr "Nainstalujte desktopovou aplikaci"
 
@@ -9971,9 +9980,6 @@ msgstr "Nainstalováno přes"
 
 msgid "Installing..."
 msgstr "Instaluji..."
-
-msgid "Installs Superset on a machine you can reach with ssh, signs Superset in to your account, and keeps it running as a service."
-msgstr "Nainstaluje Superset na počítač dostupný přes ssh, přihlásí Superset k vašemu účtu a udržuje Superset spuštěný jako službu."
 
 msgid "Instructions"
 msgstr "Instrukce"

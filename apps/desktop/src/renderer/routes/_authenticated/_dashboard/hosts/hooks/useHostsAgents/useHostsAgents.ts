@@ -5,11 +5,8 @@ import {
 	type TerminalAgentBinding,
 } from "renderer/hooks/host-service/useTerminalAgentBindings";
 import type { HostWorkspaceItem } from "renderer/hooks/host-workspaces/useHostWorkspaces";
-import {
-	type KnownHostRow,
-	useKnownHosts,
-} from "renderer/hooks/known-hosts/useKnownHosts";
 import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
+import { useListedHosts } from "renderer/routes/_authenticated/_dashboard/hooks/useListedHosts";
 import {
 	type HostSummary,
 	summarizeHosts,
@@ -23,7 +20,6 @@ const NO_BINDINGS: TerminalAgentBinding[] = [];
 const TITLES_REFETCH_MS = 10_000;
 
 export interface HostsAgents {
-	hosts: KnownHostRow[];
 	summaries: HostSummary[];
 	settled: boolean;
 	workspacesOf: (machineId: string) => HostWorkspaceItem[];
@@ -33,12 +29,12 @@ export interface HostsAgents {
 }
 
 /**
- * Every host of the roster with its workspaces and their live agents. The
+ * Every listed host with its workspaces and their live agents. The
  * bindings ride the sidebar's query keys: its status provider invalidates
  * them on agent lifecycle events, so this page polls nothing for them.
  */
 export function useHostsAgents(): HostsAgents {
-	const { hosts, settled } = useKnownHosts();
+	const { hosts, settled } = useListedHosts();
 	const { machineId: localMachineId } = useLocalHostService();
 	const { workspaces, cache } = useHostWorkspaces();
 	const terminalSeenAt = useV2NotificationStore(
@@ -46,10 +42,10 @@ export function useHostsAgents(): HostsAgents {
 	);
 
 	const workspacesByHost = useMemo(() => {
-		const rosterIds = new Set(hosts.map((host) => host.machineId));
+		const listedIds = new Set(hosts.map((host) => host.machineId));
 		const byHost = new Map<string, HostWorkspaceItem[]>();
 		for (const workspace of workspaces) {
-			if (workspace.archivedAt != null || !rosterIds.has(workspace.hostId))
+			if (workspace.archivedAt != null || !listedIds.has(workspace.hostId))
 				continue;
 			const list = byHost.get(workspace.hostId) ?? [];
 			list.push(workspace);
@@ -115,7 +111,6 @@ export function useHostsAgents(): HostsAgents {
 	);
 
 	return {
-		hosts,
 		summaries,
 		settled,
 		workspacesOf: (machineId) => workspacesByHost.get(machineId) ?? [],

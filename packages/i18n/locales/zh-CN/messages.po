@@ -5108,6 +5108,9 @@ msgstr "已连接，但Microsoft Graph拒绝了通知订阅。"
 msgid "Connected, but your Microsoft account could not be linked. Triggers by \"Me\" will not match until you reconnect."
 msgstr "已连接，但无法关联你的Microsoft账户。在你重新连接之前，按“我”设置的触发器不会匹配。"
 
+msgid "Connected."
+msgstr "已连接。"
+
 msgid "Connected. Sign-in was cancelled, so triggers by \"Me\" will not match your Teams account until you reconnect."
 msgstr "已连接。登录被取消，因此在你重新连接之前，按“我”设置的触发器不会匹配到你的Teams账户。"
 
@@ -5162,6 +5165,9 @@ msgstr "连接器存在风险"
 
 msgid "Connects for your whole team."
 msgstr "为整个团队连接。"
+
+msgid "Connects to a machine you can reach with ssh. If Superset is open there, its agents show up here. Otherwise you can install it as a service."
+msgstr "连接到可通过 ssh 访问的机器。如果那里已打开 Superset，其代理会显示在这里。否则你可以将其安装为服务。"
 
 msgid "Connects your account. Teammates connect their own."
 msgstr "连接您的账户。团队成员各自连接。"
@@ -9947,6 +9953,9 @@ msgstr "安装插件"
 msgid "Install Superset MCP in your client"
 msgstr "在你的客户端里安装Superset MCP"
 
+msgid "Install Superset there"
+msgstr "在那里安装 Superset"
+
 msgid "Install the desktop app"
 msgstr "安装桌面应用"
 
@@ -9971,9 +9980,6 @@ msgstr "安装方式"
 
 msgid "Installing..."
 msgstr "正在安装..."
-
-msgid "Installs Superset on a machine you can reach with ssh, signs Superset in to your account, and keeps it running as a service."
-msgstr "在可通过 ssh 访问的机器上安装 Superset，将 Superset 登录到你的账户，并让它作为服务持续运行。"
 
 msgid "Instructions"
 msgstr "说明"

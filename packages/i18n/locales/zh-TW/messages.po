@@ -5108,6 +5108,9 @@ msgstr "已連線，但Microsoft Graph拒絕了通知訂閱。"
 msgid "Connected, but your Microsoft account could not be linked. Triggers by \"Me\" will not match until you reconnect."
 msgstr "已連線，但無法關聯你的Microsoft帳戶。在你重新連線之前，按「我」設定的觸發器不會匹配。"
 
+msgid "Connected."
+msgstr "已連線。"
+
 msgid "Connected. Sign-in was cancelled, so triggers by \"Me\" will not match your Teams account until you reconnect."
 msgstr "已連線。登入被取消，因此在你重新連線之前，按「我」設定的觸發器不會匹配到你的Teams帳戶。"
 
@@ -5162,6 +5165,9 @@ msgstr "連接器存在風險"
 
 msgid "Connects for your whole team."
 msgstr "為整個團隊連接。"
+
+msgid "Connects to a machine you can reach with ssh. If Superset is open there, its agents show up here. Otherwise you can install it as a service."
+msgstr "連線到可透過 ssh 存取的機器。如果那裡已開啟 Superset，其代理會顯示在這裡。否則你可以將其安裝為服務。"
 
 msgid "Connects your account. Teammates connect their own."
 msgstr "連接您的帳戶。團隊成員各自連接。"
@@ -9947,6 +9953,9 @@ msgstr "安裝外掛"
 msgid "Install Superset MCP in your client"
 msgstr "在你的客戶端裡安裝Superset MCP"
 
+msgid "Install Superset there"
+msgstr "在那裡安裝 Superset"
+
 msgid "Install the desktop app"
 msgstr "安裝桌面應用程式"
 
@@ -9971,9 +9980,6 @@ msgstr "安裝方式"
 
 msgid "Installing..."
 msgstr "正在安裝..."
-
-msgid "Installs Superset on a machine you can reach with ssh, signs Superset in to your account, and keeps it running as a service."
-msgstr "在可透過 ssh 連線的機器上安裝 Superset，將 Superset 登入你的帳戶，並讓它以服務形式持續執行。"
 
 msgid "Instructions"
 msgstr "說明"

@@ -5108,6 +5108,9 @@ msgstr "Terhubung, tapi Microsoft Graph menolak langganan notifikasinya."
 msgid "Connected, but your Microsoft account could not be linked. Triggers by \"Me\" will not match until you reconnect."
 msgstr "Terhubung, tapi akun Microsoft Anda tidak bisa ditautkan. Pemicu oleh \"Saya\" tidak akan cocok sampai Anda menghubungkan ulang."
 
+msgid "Connected."
+msgstr "Terhubung."
+
 msgid "Connected. Sign-in was cancelled, so triggers by \"Me\" will not match your Teams account until you reconnect."
 msgstr "Terhubung. Proses masuk dibatalkan, jadi pemicu oleh \"Saya\" tidak akan cocok dengan akun Teams Anda sampai Anda menghubungkan ulang."
 
@@ -5162,6 +5165,9 @@ msgstr "Konektor membawa risiko"
 
 msgid "Connects for your whole team."
 msgstr "Terhubung untuk seluruh tim Anda."
+
+msgid "Connects to a machine you can reach with ssh. If Superset is open there, its agents show up here. Otherwise you can install it as a service."
+msgstr "Terhubung ke mesin yang dapat dijangkau dengan ssh. Jika Superset terbuka di sana, agennya muncul di sini. Jika tidak, Anda dapat menginstalnya sebagai layanan."
 
 msgid "Connects your account. Teammates connect their own."
 msgstr "Menghubungkan akun Anda. Rekan tim menghubungkan akun mereka sendiri."
@@ -9947,6 +9953,9 @@ msgstr "Instal plugin"
 msgid "Install Superset MCP in your client"
 msgstr "Pasang Superset MCP di klien Anda"
 
+msgid "Install Superset there"
+msgstr "Instal Superset di sana"
+
 msgid "Install the desktop app"
 msgstr "Pasang aplikasi desktop"
 
@@ -9971,9 +9980,6 @@ msgstr "Diinstal melalui"
 
 msgid "Installing..."
 msgstr "Memasang..."
-
-msgid "Installs Superset on a machine you can reach with ssh, signs Superset in to your account, and keeps it running as a service."
-msgstr "Memasang Superset di mesin yang bisa Anda jangkau dengan ssh, menghubungkan Superset ke akun Anda, dan menjaga Superset tetap berjalan sebagai layanan."
 
 msgid "Instructions"
 msgstr "Instruksi"

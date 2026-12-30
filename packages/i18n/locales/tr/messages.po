@@ -5108,6 +5108,9 @@ msgstr "Bağlandı, ancak Microsoft Graph bildirim aboneliklerini reddetti."
 msgid "Connected, but your Microsoft account could not be linked. Triggers by \"Me\" will not match until you reconnect."
 msgstr "Bağlandı, ancak Microsoft hesabınız ilişkilendirilemedi. \"Ben\" tetikleyicileri siz yeniden bağlanana kadar eşleşmeyecek."
 
+msgid "Connected."
+msgstr "Bağlandı."
+
 msgid "Connected. Sign-in was cancelled, so triggers by \"Me\" will not match your Teams account until you reconnect."
 msgstr "Bağlandı. Oturum açma iptal edildiği için \"Ben\" tetikleyicileri, siz yeniden bağlanana kadar Teams hesabınızla eşleşmeyecek."
 
@@ -5162,6 +5165,9 @@ msgstr "Bağlayıcılar risk taşır"
 
 msgid "Connects for your whole team."
 msgstr "Tüm ekibiniz için bağlanır."
+
+msgid "Connects to a machine you can reach with ssh. If Superset is open there, its agents show up here. Otherwise you can install it as a service."
+msgstr "ssh ile erişebildiğiniz bir makineye bağlanır. Superset orada açıksa aracıları burada görünür. Değilse hizmet olarak kurabilirsiniz."
 
 msgid "Connects your account. Teammates connect their own."
 msgstr "Hesabınızı bağlar. Takım arkadaşlarınız kendi hesaplarını bağlar."
@@ -9947,6 +9953,9 @@ msgstr "Eklenti kur"
 msgid "Install Superset MCP in your client"
 msgstr "Superset MCP'yi istemcinize kurun"
 
+msgid "Install Superset there"
+msgstr "Superset'i oraya kur"
+
 msgid "Install the desktop app"
 msgstr "Masaüstü uygulamasını kurun"
 
@@ -9971,9 +9980,6 @@ msgstr "Kurulum yolu"
 
 msgid "Installing..."
 msgstr "Kuruluyor..."
-
-msgid "Installs Superset on a machine you can reach with ssh, signs Superset in to your account, and keeps it running as a service."
-msgstr "ssh ile erişebildiğin bir makineye Superset'i kurar, Superset'te hesabınla oturum açar ve Superset'i bir hizmet olarak çalışır durumda tutar."
 
 msgid "Instructions"
 msgstr "Yönergeler"

@@ -1,6 +1,6 @@
-import { buildHostRoutingKey } from "@superset/shared/host-routing";
 import { useMemo } from "react";
 import { useRelayUrl } from "renderer/hooks/useRelayUrl";
+import { remoteHostUrl } from "renderer/lib/remote-host-url";
 import { useHostWorkspaces } from "renderer/routes/_authenticated/providers/HostWorkspacesProvider";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
 import { useSandboxAccess } from "renderer/routes/_authenticated/providers/SandboxAccessProvider";
@@ -67,12 +67,11 @@ export function useWorkspaceHostTarget(
 					}
 				: { status: "local-starting", hostId: match.hostId };
 		}
-		const routingKey = buildHostRoutingKey(match.organizationId, match.hostId);
 		return {
 			status: "ready",
 			kind: "remote",
 			hostId: match.hostId,
-			url: `${relayUrl}/hosts/${routingKey}`,
+			url: remoteHostUrl(relayUrl, match.organizationId, match.hostId),
 		};
 	}, [
 		workspaceId,

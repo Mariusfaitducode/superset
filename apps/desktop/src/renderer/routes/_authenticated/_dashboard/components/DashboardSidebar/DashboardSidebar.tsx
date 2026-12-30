@@ -20,13 +20,13 @@ import {
 } from "renderer/components/SidebarCardSlot";
 import { UpdatesPill } from "renderer/components/UpdatesPill";
 import { useConversationTodosOfHosts } from "renderer/hooks/host-service/useHostConversationTodos";
-import { useKnownHosts } from "renderer/hooks/known-hosts/useKnownHosts";
 import { useActiveOrganizationId } from "renderer/hooks/useActiveOrganizationId";
 import { useCloudWorkspaces } from "renderer/hooks/useCloudWorkspaces";
 import { useV2UserPreferences } from "renderer/hooks/useV2UserPreferences";
 import { useHotkeyDisplay } from "renderer/hotkeys";
 import { authClient } from "renderer/lib/auth-client";
 import { OrganizationDropdown } from "renderer/routes/_authenticated/_dashboard/components/TopBar/components/OrganizationDropdown";
+import { useListedHosts } from "renderer/routes/_authenticated/_dashboard/hooks/useListedHosts";
 import { SettingsNavPanel } from "renderer/routes/_authenticated/_dashboard/settings/components/SettingsNavPanel";
 import {
 	EMPTY_CLOUD_SIDEBAR,
@@ -237,12 +237,12 @@ export function DashboardSidebar({
 		(state) => state.machineId,
 	);
 	const selectHost = useSidebarHostSelectionStore((state) => state.select);
-	const { hosts: knownHosts } = useKnownHosts();
+	const { hosts: listedHosts } = useListedHosts();
 	// The switcher shows only with two hosts or more and not in the icon rail;
-	// a host it can't show, or one gone from the roster, must not hide rows.
+	// a host it can't show, or one no longer listed, must not hide rows.
 	const selectedHost =
-		!isCollapsed && knownHosts.length > 1
-			? (knownHosts.find((host) => host.machineId === storedMachineId) ?? null)
+		!isCollapsed && listedHosts.length > 1
+			? (listedHosts.find((host) => host.machineId === storedMachineId) ?? null)
 			: null;
 	const selectedMachineId = selectedHost?.machineId ?? null;
 	const selectedHostName = selectedHost?.name ?? "";
@@ -634,6 +634,14 @@ export function DashboardSidebar({
 											chromeOnly={isSettingsOpen}
 										/>
 
+										{!isSettingsOpen && !isCollapsed && (
+											<DashboardSidebarHostSwitcher
+												workspaces={statusWorkspaces}
+												selectedMachineId={selectedMachineId}
+												onSelect={selectHost}
+											/>
+										)}
+
 										{isSettingsOpen ? (
 											<SettingsNavPanel />
 										) : (
@@ -641,13 +649,6 @@ export function DashboardSidebar({
 												fadeEdges={["top", "bottom"]}
 												className="flex-1 overflow-y-auto hide-scrollbar"
 											>
-												{!isCollapsed && (
-													<DashboardSidebarHostSwitcher
-														workspaces={statusWorkspaces}
-														selectedMachineId={selectedMachineId}
-														onSelect={selectHost}
-													/>
-												)}
 												<DashboardSidebarGithubNotice
 													status={githubStatus}
 													isCollapsed={isCollapsed}

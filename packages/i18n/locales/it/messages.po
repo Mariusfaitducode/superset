@@ -5108,6 +5108,9 @@ msgstr "Collegato, ma Microsoft Graph ha rifiutato le sottoscrizioni alle notifi
 msgid "Connected, but your Microsoft account could not be linked. Triggers by \"Me\" will not match until you reconnect."
 msgstr "Collegato, ma non è stato possibile collegare il tuo account Microsoft. I trigger su \"Io\" non corrisponderanno finché non ti ricolleghi."
 
+msgid "Connected."
+msgstr "Connesso."
+
 msgid "Connected. Sign-in was cancelled, so triggers by \"Me\" will not match your Teams account until you reconnect."
 msgstr "Collegato. L'accesso è stato annullato, quindi i trigger su \"Io\" non corrisponderanno al tuo account Teams finché non ti ricolleghi."
 
@@ -5162,6 +5165,9 @@ msgstr "I connettori comportano rischi"
 
 msgid "Connects for your whole team."
 msgstr "Si connette per tutto il tuo team."
+
+msgid "Connects to a machine you can reach with ssh. If Superset is open there, its agents show up here. Otherwise you can install it as a service."
+msgstr "Si connette a una macchina raggiungibile con ssh. Se Superset è aperto lì, i suoi agenti compaiono qui. Altrimenti puoi installarlo come servizio."
 
 msgid "Connects your account. Teammates connect their own."
 msgstr "Connette il tuo account. I colleghi connettono il proprio."
@@ -9947,6 +9953,9 @@ msgstr "Installa plugin"
 msgid "Install Superset MCP in your client"
 msgstr "Installa Superset MCP nel tuo client"
 
+msgid "Install Superset there"
+msgstr "Installa Superset lì"
+
 msgid "Install the desktop app"
 msgstr "Installa l'app desktop"
 
@@ -9971,9 +9980,6 @@ msgstr "Installato tramite"
 
 msgid "Installing..."
 msgstr "Installazione..."
-
-msgid "Installs Superset on a machine you can reach with ssh, signs Superset in to your account, and keeps it running as a service."
-msgstr "Installa Superset su una macchina raggiungibile via ssh, collega Superset al tuo account e lo mantiene in esecuzione come servizio."
 
 msgid "Instructions"
 msgstr "Istruzioni"

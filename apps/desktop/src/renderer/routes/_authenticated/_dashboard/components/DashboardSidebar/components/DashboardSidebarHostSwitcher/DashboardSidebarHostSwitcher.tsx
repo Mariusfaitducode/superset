@@ -9,8 +9,8 @@ import {
 	LuPlus,
 	LuServer,
 } from "react-icons/lu";
-import { useKnownHosts } from "renderer/hooks/known-hosts/useKnownHosts";
 import { HostChip } from "renderer/routes/_authenticated/_dashboard/components/HostChip";
+import { useListedHosts } from "renderer/routes/_authenticated/_dashboard/hooks/useListedHosts";
 import { summarizeHosts } from "renderer/routes/_authenticated/_dashboard/utils/summarizeHosts";
 import { SetUpOverSshDialog } from "renderer/routes/_authenticated/components/SetUpOverSshDialog";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
@@ -38,19 +38,19 @@ export function DashboardSidebarHostSwitcher({
 	const { t } = useLingui();
 	const navigate = useNavigate();
 	const [sshDialogOpen, setSshDialogOpen] = useState(false);
-	const { hosts: knownHosts } = useKnownHosts();
+	const { hosts: listedHosts } = useListedHosts();
 	const { machineId: localMachineId } = useLocalHostService();
 	const statuses = useSidebarWorkspaceStatuses();
 	const { hosts, total } = useMemo(
 		() =>
 			summarizeHosts({
-				hosts: knownHosts,
+				hosts: listedHosts,
 				localMachineId,
 				workspaces,
 				agentStatuses: (workspaceId) =>
 					statuses.get(workspaceId)?.statuses.values(),
 			}),
-		[knownHosts, localMachineId, workspaces, statuses],
+		[listedHosts, localMachineId, workspaces, statuses],
 	);
 	if (hosts.length < 2) return null;
 
@@ -61,7 +61,7 @@ export function DashboardSidebarHostSwitcher({
 		<>
 			<fieldset
 				aria-label={t({ message: "Hosts" })}
-				className="m-0 flex min-w-0 flex-wrap items-center gap-1 border-0 px-3 pt-1 pb-2"
+				className="m-0 flex min-w-0 shrink-0 flex-wrap items-center gap-1 border-0 px-3 pt-1 pb-2"
 			>
 				<HostChip
 					isSelected={selectedMachineId === null}
@@ -88,7 +88,9 @@ export function DashboardSidebarHostSwitcher({
 						counts={host.counts}
 						tooltip={
 							<>
-								{host.isLocal ? thisDeviceLabel(host.name) : host.name}
+								{host.isLocal && host.isRegistered
+									? thisDeviceLabel(host.name)
+									: host.name}
 								{" · "}
 								{host.isOnline
 									? t({ message: "Online" })

@@ -1,6 +1,5 @@
 import type { WorkspaceState } from "@superset/panes";
 import { FEATURE_FLAGS } from "@superset/shared/constants";
-import { buildHostRoutingKey } from "@superset/shared/host-routing";
 import { useLiveQuery } from "@tanstack/react-db";
 import { useFeatureFlagEnabled } from "posthog-js/react";
 import { useEffectEvent, useMemo } from "react";
@@ -9,6 +8,7 @@ import { useRelayUrl } from "renderer/hooks/useRelayUrl";
 import { useV2UserPreferences } from "renderer/hooks/useV2UserPreferences";
 import { electronTrpc } from "renderer/lib/electron-trpc";
 import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
+import { remoteHostUrl } from "renderer/lib/remote-host-url";
 import type { PaneViewerData } from "renderer/routes/_authenticated/_dashboard/v2-workspace/$workspaceId/types";
 import { useVisibleSidebarWorkspaceIds } from "renderer/routes/_authenticated/hooks/useVisibleSidebarWorkspaceIds";
 import { useCollections } from "renderer/routes/_authenticated/providers/CollectionsProvider";
@@ -329,5 +329,5 @@ function getHostUrlForWorkspace({
 	if (machineId && hostId === machineId) {
 		return activeHostUrl;
 	}
-	return `${relayUrl}/hosts/${buildHostRoutingKey(organizationId, hostId)}`;
+	return remoteHostUrl(relayUrl, organizationId, hostId);
 }
