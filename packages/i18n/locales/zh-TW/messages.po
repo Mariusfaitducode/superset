@@ -15429,6 +15429,9 @@ msgstr "遠端存取"
 msgid "Remote Access may be off"
 msgstr "遠端存取可能已關閉"
 
+msgid "Remote access settings"
+msgstr "遠端存取設定"
+
 msgid "Remote branches"
 msgstr "遠端分支"
 
@@ -21950,6 +21953,9 @@ msgstr "你的組織已達到雲端用量上限。請在「設定」中的「帳
 
 msgid "Your organization reached its cloud usage limit. This workspace stops in a few minutes unless the limit is raised."
 msgstr "你的組織已達到雲端用量上限。除非提高上限，此工作區將在幾分鐘後停止。"
+
+msgid "Your other devices can't reach this one: remote access is off. Being on the same Wi-Fi or VPN doesn't change that."
+msgstr "你的其他裝置無法存取此裝置：遠端存取已關閉。處於同一 Wi-Fi 或 VPN 也不會改變這一點。"
 
 msgid "Your own accounts. Your organization's integrations let Superset reach its tools; connecting yours makes the work Superset does for you show up as you."
 msgstr "你自己的帳戶。組織的整合讓 Superset 存取其工具；連結你自己的帳戶後，Superset 為你完成的工作會以你的名義顯示。"

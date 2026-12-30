@@ -15429,6 +15429,9 @@ msgstr "Truy cập từ xa"
 msgid "Remote Access may be off"
 msgstr "Truy cập từ xa có thể đang tắt"
 
+msgid "Remote access settings"
+msgstr "Cài đặt truy cập từ xa"
+
 msgid "Remote branches"
 msgstr "Nhánh từ xa"
 
@@ -21950,6 +21953,9 @@ msgstr "Tổ chức của bạn đã đạt giới hạn sử dụng cloud. Hãy
 
 msgid "Your organization reached its cloud usage limit. This workspace stops in a few minutes unless the limit is raised."
 msgstr "Tổ chức của bạn đã đạt giới hạn sử dụng cloud. Workspace này sẽ dừng sau vài phút nếu giới hạn không được tăng."
+
+msgid "Your other devices can't reach this one: remote access is off. Being on the same Wi-Fi or VPN doesn't change that."
+msgstr "Các thiết bị khác của bạn không thể kết nối với thiết bị này: truy cập từ xa đang tắt. Dùng chung Wi-Fi hoặc VPN cũng không thay đổi điều đó."
 
 msgid "Your own accounts. Your organization's integrations let Superset reach its tools; connecting yours makes the work Superset does for you show up as you."
 msgstr "Tài khoản của riêng bạn. Các tích hợp của tổ chức giúp Superset truy cập công cụ của tổ chức; kết nối tài khoản của bạn giúp công việc Superset làm cho bạn hiển thị dưới tên bạn."

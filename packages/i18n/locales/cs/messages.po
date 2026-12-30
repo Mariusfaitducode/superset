@@ -15429,6 +15429,9 @@ msgstr "Vzdálený přístup"
 msgid "Remote Access may be off"
 msgstr "Vzdálený přístup může být vypnutý"
 
+msgid "Remote access settings"
+msgstr "Nastavení vzdáleného přístupu"
+
 msgid "Remote branches"
 msgstr "Vzdálené větve"
 
@@ -21950,6 +21953,9 @@ msgstr "Vaše organizace dosáhla limitu využití cloudu. Pro spuštění tohot
 
 msgid "Your organization reached its cloud usage limit. This workspace stops in a few minutes unless the limit is raised."
 msgstr "Vaše organizace dosáhla limitu využití cloudu. Tento pracovní prostor se za několik minut zastaví, pokud limit nezvýšíte."
+
+msgid "Your other devices can't reach this one: remote access is off. Being on the same Wi-Fi or VPN doesn't change that."
+msgstr "Vaše ostatní zařízení se k tomuto nedostanou: vzdálený přístup je vypnutý. Stejná Wi-Fi nebo VPN na tom nic nemění."
 
 msgid "Your own accounts. Your organization's integrations let Superset reach its tools; connecting yours makes the work Superset does for you show up as you."
 msgstr "Vaše vlastní účty. Integrace vaší organizace umožňují Supersetu přístup k jejím nástrojům; když připojíte své účty, práce, kterou pro vás Superset udělá, se zobrazí pod vaším jménem."

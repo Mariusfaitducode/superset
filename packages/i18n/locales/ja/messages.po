@@ -15429,6 +15429,9 @@ msgstr "リモートアクセス"
 msgid "Remote Access may be off"
 msgstr "リモートアクセスがオフかもしれません"
 
+msgid "Remote access settings"
+msgstr "リモートアクセス設定"
+
 msgid "Remote branches"
 msgstr "リモートブランチ"
 
@@ -21950,6 +21953,9 @@ msgstr "組織がクラウドの利用上限に達しました。このワーク
 
 msgid "Your organization reached its cloud usage limit. This workspace stops in a few minutes unless the limit is raised."
 msgstr "組織がクラウドの利用上限に達しました。上限を引き上げない限り、このワークスペースは数分後に停止します。"
+
+msgid "Your other devices can't reach this one: remote access is off. Being on the same Wi-Fi or VPN doesn't change that."
+msgstr "リモートアクセスがオフのため、他のデバイスからこのデバイスに接続できません。同じ Wi-Fi や VPN に接続していても変わりません。"
 
 msgid "Your own accounts. Your organization's integrations let Superset reach its tools; connecting yours makes the work Superset does for you show up as you."
 msgstr "あなた自身のアカウントです。組織の連携は Superset がそのツールにアクセスするためのもので、あなたのアカウントを接続すると、Superset があなたのために行った作業があなたの名前で表示されます。"

@@ -77,7 +77,9 @@ export function HostsView({ selectedMachineId, onSelect }: HostsViewProps) {
 									isOnline={host.isOnline}
 									counts={host.counts}
 									tooltip={
-										host.isLocal ? thisDeviceLabel(host.name) : host.name
+										host.isLocal && host.isRegistered
+											? thisDeviceLabel(host.name)
+											: host.name
 									}
 								/>
 							))}

@@ -3,9 +3,14 @@ import type { PaneStatus } from "shared/tabs-types";
 import { summarizeHosts } from "./summarizeHosts";
 
 const hosts = [
-	{ machineId: "tower", name: "Tour", isOnline: true },
-	{ machineId: "mac-001", name: "Mac-001", isOnline: false },
-	{ machineId: "mac", name: "Mac", isOnline: true },
+	{ machineId: "tower", name: "Tour", isOnline: true, isRegistered: true },
+	{
+		machineId: "mac-001",
+		name: "Mac-001",
+		isOnline: false,
+		isRegistered: true,
+	},
+	{ machineId: "mac", name: "Mac", isOnline: true, isRegistered: true },
 ];
 
 const statusesByWorkspace: Record<string, PaneStatus[]> = {

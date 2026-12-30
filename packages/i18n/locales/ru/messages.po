@@ -15429,6 +15429,9 @@ msgstr "Удалённый доступ"
 msgid "Remote Access may be off"
 msgstr "Возможно, удалённый доступ выключен"
 
+msgid "Remote access settings"
+msgstr "Настройки удалённого доступа"
+
 msgid "Remote branches"
 msgstr "Удалённые ветки"
 
@@ -21950,6 +21953,9 @@ msgstr "Ваша организация достигла лимита испол
 
 msgid "Your organization reached its cloud usage limit. This workspace stops in a few minutes unless the limit is raised."
 msgstr "Ваша организация достигла лимита использования облака. Эта рабочая область остановится через несколько минут, если лимит не увеличить."
+
+msgid "Your other devices can't reach this one: remote access is off. Being on the same Wi-Fi or VPN doesn't change that."
+msgstr "Другие ваши устройства не могут подключиться к этому: удалённый доступ выключен. Общая сеть Wi-Fi или VPN этого не меняет."
 
 msgid "Your own accounts. Your organization's integrations let Superset reach its tools; connecting yours makes the work Superset does for you show up as you."
 msgstr "Ваши собственные учётные записи. Интеграции вашей организации дают Superset доступ к её инструментам; подключив свои, вы увидите работу, которую Superset делает для вас, под своим именем."

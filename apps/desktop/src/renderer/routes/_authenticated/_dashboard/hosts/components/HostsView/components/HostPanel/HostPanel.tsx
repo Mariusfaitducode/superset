@@ -27,6 +27,7 @@ import {
 	keepFocused,
 	useWorkspaceFocus,
 } from "renderer/stores/workspace-focus";
+import { RemoteAccessOffNotice } from "./components/RemoteAccessOffNotice";
 import { WakeHostDialog } from "./components/WakeHostDialog";
 import { WorkspaceAgents } from "./components/WorkspaceAgents";
 
@@ -108,26 +109,31 @@ export function HostPanel({ host, data }: HostPanelProps) {
 				/>
 				<h2 className="truncate font-medium text-base">{host.name}</h2>
 				<span className="text-muted-foreground text-xs">
-					{host.isLocal && t({ message: "This device" })}
-					{host.isLocal && " · "}
+					{host.isLocal && host.isRegistered && (
+						<>{t({ message: "This device" })} · </>
+					)}
 					{host.isOnline ? t({ message: "Online" }) : t({ message: "Offline" })}
 				</span>
 				<div className="ml-auto flex items-center gap-1.5">{newButtons}</div>
-				<Button
-					asChild
-					size="sm"
-					variant="ghost"
-					className="h-7 gap-1.5 text-xs"
-				>
-					<Link
-						to="/settings/hosts/$hostId"
-						params={{ hostId: host.machineId }}
+				{host.isRegistered && (
+					<Button
+						asChild
+						size="sm"
+						variant="ghost"
+						className="h-7 gap-1.5 text-xs"
 					>
-						<LuSettings2 className="size-3.5" />
-						<Trans>Host settings</Trans>
-					</Link>
-				</Button>
+						<Link
+							to="/settings/hosts/$hostId"
+							params={{ hostId: host.machineId }}
+						>
+							<LuSettings2 className="size-3.5" />
+							<Trans>Host settings</Trans>
+						</Link>
+					</Button>
+				)}
 			</div>
+
+			{host.isLocal && <RemoteAccessOffNotice />}
 
 			{!host.isOnline && (
 				<div className="flex items-center gap-3 rounded-md border bg-muted/40 px-3.5 py-2.5 text-sm">

@@ -15429,6 +15429,9 @@ msgstr "Uzaktan erişim"
 msgid "Remote Access may be off"
 msgstr "Uzaktan erişim kapalı olabilir"
 
+msgid "Remote access settings"
+msgstr "Uzaktan erişim ayarları"
+
 msgid "Remote branches"
 msgstr "Uzak dallar"
 
@@ -21950,6 +21953,9 @@ msgstr "Kuruluşunuz bulut kullanım sınırına ulaştı. Bu çalışma alanın
 
 msgid "Your organization reached its cloud usage limit. This workspace stops in a few minutes unless the limit is raised."
 msgstr "Kuruluşunuz bulut kullanım sınırına ulaştı. Sınır artırılmazsa bu çalışma alanı birkaç dakika içinde durdurulacak."
+
+msgid "Your other devices can't reach this one: remote access is off. Being on the same Wi-Fi or VPN doesn't change that."
+msgstr "Diğer cihazlarınız bu cihaza erişemez: uzaktan erişim kapalı. Aynı Wi-Fi veya VPN'de olmak bunu değiştirmez."
 
 msgid "Your own accounts. Your organization's integrations let Superset reach its tools; connecting yours makes the work Superset does for you show up as you."
 msgstr "Kendi hesapların. Organizasyonunun entegrasyonları Superset'in araçlarına erişmesini sağlar; kendi hesaplarını bağladığında Superset'in senin için yaptığı işler senin adınla görünür."

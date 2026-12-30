@@ -15429,6 +15429,9 @@ msgstr "Fernzugriff"
 msgid "Remote Access may be off"
 msgstr "Der Fernzugriff ist möglicherweise aus"
 
+msgid "Remote access settings"
+msgstr "Einstellungen für Fernzugriff"
+
 msgid "Remote branches"
 msgstr "Remote-Branches"
 
@@ -21950,6 +21953,9 @@ msgstr "Deine Organisation hat ihr Cloud-Nutzungslimit erreicht. Erhöhe das Lim
 
 msgid "Your organization reached its cloud usage limit. This workspace stops in a few minutes unless the limit is raised."
 msgstr "Deine Organisation hat ihr Cloud-Nutzungslimit erreicht. Dieser Arbeitsbereich stoppt in wenigen Minuten, wenn das Limit nicht erhöht wird."
+
+msgid "Your other devices can't reach this one: remote access is off. Being on the same Wi-Fi or VPN doesn't change that."
+msgstr "Deine anderen Geräte können dieses nicht erreichen: Der Fernzugriff ist aus. Dasselbe WLAN oder VPN ändert daran nichts."
 
 msgid "Your own accounts. Your organization's integrations let Superset reach its tools; connecting yours makes the work Superset does for you show up as you."
 msgstr "Deine eigenen Konten. Die Integrationen deiner Organisation lassen Superset ihre Tools erreichen; wenn du deine verbindest, erscheint die Arbeit, die Superset für dich erledigt, unter deinem Namen."
