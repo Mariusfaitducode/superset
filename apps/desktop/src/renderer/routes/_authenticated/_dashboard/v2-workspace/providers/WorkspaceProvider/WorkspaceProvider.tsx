@@ -1,4 +1,3 @@
-import { buildHostRoutingKey } from "@superset/shared/host-routing";
 import {
 	createContext,
 	type ReactNode,
@@ -12,6 +11,7 @@ import {
 	getHostServiceHeaders,
 	getHostServiceWsToken,
 } from "renderer/lib/host-service-auth";
+import { remoteHostUrl } from "renderer/lib/remote-host-url";
 import { useHostWorkspaces } from "renderer/routes/_authenticated/providers/HostWorkspacesProvider";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
 import { WorkspaceTrpcProvider } from "../WorkspaceTrpcProvider";
@@ -55,10 +55,7 @@ export function WorkspaceProvider({
 		cache.resolveHostUrl(workspace.hostId) ??
 		(workspace.hostId === machineId
 			? localHostUrl
-			: `${relayUrl}/hosts/${buildHostRoutingKey(
-					workspace.organizationId,
-					workspace.hostId,
-				)}`);
+			: remoteHostUrl(relayUrl, workspace.organizationId, workspace.hostId));
 
 	// Only before the local host service has ever reported a port — there is
 	// nothing to point a client at, so this can't go through WorkspaceHostGate.

@@ -5008,6 +5008,9 @@ msgstr "Notion'ı bağla"
 msgid "Connect Notion to run automations when rows change in a data source or someone comments on a page."
 msgstr "Bir veri kaynağında satırlar değiştiğinde veya biri bir sayfaya yorum yaptığında otomasyon çalıştırmak için Notion'ı bağlayın."
 
+msgid "Connect over SSH"
+msgstr "SSH ile bağlan"
+
 msgid "Connect repos and sync pull requests."
 msgstr "Depoları bağlayın ve pull request'leri eşitleyin."
 
@@ -15429,9 +15432,6 @@ msgstr "Uzaktan erişim"
 msgid "Remote Access may be off"
 msgstr "Uzaktan erişim kapalı olabilir"
 
-msgid "Remote access settings"
-msgstr "Uzaktan erişim ayarları"
-
 msgid "Remote branches"
 msgstr "Uzak dallar"
 
@@ -17546,6 +17546,9 @@ msgstr "Kenar çubuğunda ve görev listesinde gösterilir."
 
 msgid "Shown publicly alongside your name."
 msgstr "Adınızın yanında herkese açık gösterilir."
+
+msgid "Shows a computer where Superset is already open. It needs SSH access with a key: on a Mac, turn on Remote Login in System Settings."
+msgstr "Superset'in zaten açık olduğu bir bilgisayarı gösterir. Anahtarla SSH erişimi gerekir: Mac'te Sistem Ayarları'ndan Uzaktan Oturum Açma'yı açın."
 
 #. placeholder {0}: selected.name
 msgid "Shut down {0}"
@@ -21953,9 +21956,6 @@ msgstr "Kuruluşunuz bulut kullanım sınırına ulaştı. Bu çalışma alanın
 
 msgid "Your organization reached its cloud usage limit. This workspace stops in a few minutes unless the limit is raised."
 msgstr "Kuruluşunuz bulut kullanım sınırına ulaştı. Sınır artırılmazsa bu çalışma alanı birkaç dakika içinde durdurulacak."
-
-msgid "Your other devices can't reach this one: remote access is off. Being on the same Wi-Fi or VPN doesn't change that."
-msgstr "Diğer cihazlarınız bu cihaza erişemez: uzaktan erişim kapalı. Aynı Wi-Fi veya VPN'de olmak bunu değiştirmez."
 
 msgid "Your own accounts. Your organization's integrations let Superset reach its tools; connecting yours makes the work Superset does for you show up as you."
 msgstr "Kendi hesapların. Organizasyonunun entegrasyonları Superset'in araçlarına erişmesini sağlar; kendi hesaplarını bağladığında Superset'in senin için yaptığı işler senin adınla görünür."

@@ -27,7 +27,6 @@ import {
 	keepFocused,
 	useWorkspaceFocus,
 } from "renderer/stores/workspace-focus";
-import { RemoteAccessOffNotice } from "./components/RemoteAccessOffNotice";
 import { WakeHostDialog } from "./components/WakeHostDialog";
 import { WorkspaceAgents } from "./components/WorkspaceAgents";
 
@@ -132,8 +131,6 @@ export function HostPanel({ host, data }: HostPanelProps) {
 					</Button>
 				)}
 			</div>
-
-			{host.isLocal && <RemoteAccessOffNotice />}
 
 			{!host.isOnline && (
 				<div className="flex items-center gap-3 rounded-md border bg-muted/40 px-3.5 py-2.5 text-sm">

@@ -5008,6 +5008,9 @@ msgstr "連線Notion"
 msgid "Connect Notion to run automations when rows change in a data source or someone comments on a page."
 msgstr "連線Notion，在資料來源中的行發生變化或有人評論頁面時執行自動化。"
 
+msgid "Connect over SSH"
+msgstr "透過 SSH 連線"
+
 msgid "Connect repos and sync pull requests."
 msgstr "連線儲存庫並同步拉取請求。"
 
@@ -15429,9 +15432,6 @@ msgstr "遠端存取"
 msgid "Remote Access may be off"
 msgstr "遠端存取可能已關閉"
 
-msgid "Remote access settings"
-msgstr "遠端存取設定"
-
 msgid "Remote branches"
 msgstr "遠端分支"
 
@@ -17546,6 +17546,9 @@ msgstr "會顯示在側邊欄和任務列表中。"
 
 msgid "Shown publicly alongside your name."
 msgstr "會與你的名字一起公開顯示。"
+
+msgid "Shows a computer where Superset is already open. It needs SSH access with a key: on a Mac, turn on Remote Login in System Settings."
+msgstr "顯示已開啟 Superset 的電腦。需要使用金鑰的 SSH 存取：在 Mac 上，請在系統設定中開啟遠端登入。"
 
 #. placeholder {0}: selected.name
 msgid "Shut down {0}"
@@ -21953,9 +21956,6 @@ msgstr "你的組織已達到雲端用量上限。請在「設定」中的「帳
 
 msgid "Your organization reached its cloud usage limit. This workspace stops in a few minutes unless the limit is raised."
 msgstr "你的組織已達到雲端用量上限。除非提高上限，此工作區將在幾分鐘後停止。"
-
-msgid "Your other devices can't reach this one: remote access is off. Being on the same Wi-Fi or VPN doesn't change that."
-msgstr "你的其他裝置無法存取此裝置：遠端存取已關閉。處於同一 Wi-Fi 或 VPN 也不會改變這一點。"
 
 msgid "Your own accounts. Your organization's integrations let Superset reach its tools; connecting yours makes the work Superset does for you show up as you."
 msgstr "你自己的帳戶。組織的整合讓 Superset 存取其工具；連結你自己的帳戶後，Superset 為你完成的工作會以你的名義顯示。"

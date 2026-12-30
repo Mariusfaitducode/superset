@@ -5008,6 +5008,9 @@ msgstr "Collega Notion"
 msgid "Connect Notion to run automations when rows change in a data source or someone comments on a page."
 msgstr "Collega Notion per eseguire automazioni quando cambiano le righe in un'origine dati o qualcuno commenta una pagina."
 
+msgid "Connect over SSH"
+msgstr "Connetti tramite SSH"
+
 msgid "Connect repos and sync pull requests."
 msgstr "Collega i repo e sincronizza le pull request."
 
@@ -15429,9 +15432,6 @@ msgstr "Accesso remoto"
 msgid "Remote Access may be off"
 msgstr "L'accesso remoto potrebbe essere disattivato"
 
-msgid "Remote access settings"
-msgstr "Impostazioni di accesso remoto"
-
 msgid "Remote branches"
 msgstr "Branch remoti"
 
@@ -17546,6 +17546,9 @@ msgstr "Mostrato nella barra laterale e nell'elenco dei task."
 
 msgid "Shown publicly alongside your name."
 msgstr "Mostrato pubblicamente accanto al tuo nome."
+
+msgid "Shows a computer where Superset is already open. It needs SSH access with a key: on a Mac, turn on Remote Login in System Settings."
+msgstr "Mostra un computer su cui Superset è già aperto. Serve l'accesso SSH con chiave: su un Mac, attiva Login remoto in Impostazioni di Sistema."
 
 #. placeholder {0}: selected.name
 msgid "Shut down {0}"
@@ -21953,9 +21956,6 @@ msgstr "La tua organizzazione ha raggiunto il limite di utilizzo del cloud. Aume
 
 msgid "Your organization reached its cloud usage limit. This workspace stops in a few minutes unless the limit is raised."
 msgstr "La tua organizzazione ha raggiunto il limite di utilizzo del cloud. Questo workspace si fermerà tra pochi minuti se il limite non viene aumentato."
-
-msgid "Your other devices can't reach this one: remote access is off. Being on the same Wi-Fi or VPN doesn't change that."
-msgstr "Gli altri tuoi dispositivi non possono raggiungere questo: l'accesso remoto è disattivato. Essere sulla stessa rete Wi-Fi o VPN non cambia nulla."
 
 msgid "Your own accounts. Your organization's integrations let Superset reach its tools; connecting yours makes the work Superset does for you show up as you."
 msgstr "I tuoi account. Le integrazioni della tua organizzazione permettono a Superset di raggiungere i suoi strumenti; collegare i tuoi fa apparire a tuo nome il lavoro che Superset svolge per te."

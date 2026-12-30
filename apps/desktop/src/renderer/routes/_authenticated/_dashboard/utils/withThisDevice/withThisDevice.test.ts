@@ -2,8 +2,8 @@ import { describe, expect, test } from "bun:test";
 import { withThisDevice } from "./withThisDevice";
 
 const hosts = [
-	{ machineId: "tower", name: "Tour", isOnline: true },
-	{ machineId: "pro", name: "Pro", isOnline: false },
+	{ machineId: "tower", name: "Tour", isOnline: true, isRegistered: true },
+	{ machineId: "pro", name: "Pro", isOnline: false, isRegistered: true },
 ];
 const input = { hosts, fallbackName: "This device", settled: true };
 

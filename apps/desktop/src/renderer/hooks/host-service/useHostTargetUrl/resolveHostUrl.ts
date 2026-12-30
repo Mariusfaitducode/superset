@@ -1,7 +1,5 @@
-import {
-	buildHostRoutingKey,
-	CLOUD_HOST_ID,
-} from "@superset/shared/host-routing";
+import { CLOUD_HOST_ID } from "@superset/shared/host-routing";
+import { remoteHostUrl } from "renderer/lib/remote-host-url";
 
 /**
  * Pure resolver: hostId + machineId + activeHostUrl + organizationId → URL.
@@ -30,6 +28,5 @@ export function resolveHostUrl(args: {
 	if (args.sandboxUrl) return args.sandboxUrl;
 	if (args.hostId === CLOUD_HOST_ID) return null;
 	if (args.hostId === args.machineId) return args.activeHostUrl;
-	const routingKey = buildHostRoutingKey(args.organizationId, args.hostId);
-	return `${args.relayUrl}/hosts/${routingKey}`;
+	return remoteHostUrl(args.relayUrl, args.organizationId, args.hostId);
 }

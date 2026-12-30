@@ -17,6 +17,7 @@ import {
 	setHostServiceSecret,
 } from "renderer/lib/host-service-auth";
 import type { HostServiceAvailabilityStatus } from "renderer/lib/host-service-unavailable";
+import { setSshHostUrls } from "renderer/lib/remote-host-url";
 import { useCollections } from "renderer/routes/_authenticated/providers/CollectionsProvider";
 import { MOCK_ORG_ID } from "shared/constants";
 
@@ -163,6 +164,14 @@ export function LocalHostServiceProvider({
 		setClientUserId(sessionUserId);
 		return () => setClientUserId(null);
 	}, [sessionUserId]);
+
+	// Set during render, like the local secret below: children build their host
+	// URLs in the same pass.
+	const { data: sshHosts } = electronTrpc.sshHosts.list.useQuery();
+	useMemo(() => setSshHostUrls(sshHosts ?? []), [sshHosts]);
+	electronTrpc.sshHosts.onChange.useSubscription(undefined, {
+		onData: () => void utils.sshHosts.list.invalidate(),
+	});
 
 	const { data: activeConnection } =
 		electronTrpc.hostServiceCoordinator.getConnection.useQuery(

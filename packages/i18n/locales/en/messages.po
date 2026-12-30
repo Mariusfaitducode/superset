@@ -5008,6 +5008,9 @@ msgstr "Connect Notion"
 msgid "Connect Notion to run automations when rows change in a data source or someone comments on a page."
 msgstr "Connect Notion to run automations when rows change in a data source or someone comments on a page."
 
+msgid "Connect over SSH"
+msgstr "Connect over SSH"
+
 msgid "Connect repos and sync pull requests."
 msgstr "Connect repos and sync pull requests."
 
@@ -15429,9 +15432,6 @@ msgstr "Remote Access"
 msgid "Remote Access may be off"
 msgstr "Remote Access may be off"
 
-msgid "Remote access settings"
-msgstr "Remote access settings"
-
 msgid "Remote branches"
 msgstr "Remote branches"
 
@@ -17546,6 +17546,9 @@ msgstr "Shown in the sidebar and task list."
 
 msgid "Shown publicly alongside your name."
 msgstr "Shown publicly alongside your name."
+
+msgid "Shows a computer where Superset is already open. It needs SSH access with a key: on a Mac, turn on Remote Login in System Settings."
+msgstr "Shows a computer where Superset is already open. It needs SSH access with a key: on a Mac, turn on Remote Login in System Settings."
 
 #. placeholder {0}: selected.name
 msgid "Shut down {0}"
@@ -21953,9 +21956,6 @@ msgstr "Your organization has reached its cloud usage limit. Raise the limit or 
 
 msgid "Your organization reached its cloud usage limit. This workspace stops in a few minutes unless the limit is raised."
 msgstr "Your organization reached its cloud usage limit. This workspace stops in a few minutes unless the limit is raised."
-
-msgid "Your other devices can't reach this one: remote access is off. Being on the same Wi-Fi or VPN doesn't change that."
-msgstr "Your other devices can't reach this one: remote access is off. Being on the same Wi-Fi or VPN doesn't change that."
 
 msgid "Your own accounts. Your organization's integrations let Superset reach its tools; connecting yours makes the work Superset does for you show up as you."
 msgstr "Your own accounts. Your organization's integrations let Superset reach its tools; connecting yours makes the work Superset does for you show up as you."

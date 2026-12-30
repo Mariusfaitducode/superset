@@ -5008,6 +5008,9 @@ msgstr "连接Notion"
 msgid "Connect Notion to run automations when rows change in a data source or someone comments on a page."
 msgstr "连接Notion，在数据源中的行发生变化或有人评论页面时运行自动化。"
 
+msgid "Connect over SSH"
+msgstr "通过 SSH 连接"
+
 msgid "Connect repos and sync pull requests."
 msgstr "连接仓库并同步拉取请求。"
 
@@ -15429,9 +15432,6 @@ msgstr "远程访问"
 msgid "Remote Access may be off"
 msgstr "远程访问可能已关闭"
 
-msgid "Remote access settings"
-msgstr "远程访问设置"
-
 msgid "Remote branches"
 msgstr "远程分支"
 
@@ -17546,6 +17546,9 @@ msgstr "会显示在侧边栏和任务列表中。"
 
 msgid "Shown publicly alongside your name."
 msgstr "会与你的名字一起公开显示。"
+
+msgid "Shows a computer where Superset is already open. It needs SSH access with a key: on a Mac, turn on Remote Login in System Settings."
+msgstr "显示已打开 Superset 的电脑。需要使用密钥的 SSH 访问：在 Mac 上，请在系统设置中打开远程登录。"
 
 #. placeholder {0}: selected.name
 msgid "Shut down {0}"
@@ -21953,9 +21956,6 @@ msgstr "你的组织已达到云端用量上限。请在“设置”中的“账
 
 msgid "Your organization reached its cloud usage limit. This workspace stops in a few minutes unless the limit is raised."
 msgstr "你的组织已达到云端用量上限。除非提高上限，此工作区将在几分钟后停止。"
-
-msgid "Your other devices can't reach this one: remote access is off. Being on the same Wi-Fi or VPN doesn't change that."
-msgstr "你的其他设备无法访问此设备：远程访问已关闭。处于同一 Wi-Fi 或 VPN 也不会改变这一点。"
 
 msgid "Your own accounts. Your organization's integrations let Superset reach its tools; connecting yours makes the work Superset does for you show up as you."
 msgstr "你自己的账户。组织的集成让 Superset 访问其工具；连接你自己的账户后，Superset 为你完成的工作会以你的名义显示。"

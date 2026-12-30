@@ -59,13 +59,13 @@ import { localDb } from "./lib/local-db";
 import { requestLocalNetworkAccess } from "./lib/local-network-permission";
 import { menuEmitter } from "./lib/menu-events";
 import { allowRendererToReachDeviceHub } from "./lib/mobile-hub-origin";
-
 import { syncInstalledPluginMcpServers } from "./lib/plugin-installs";
 import { portForwardManager } from "./lib/port-forward";
 import { ensureProjectIconsDir, getProjectIconPath } from "./lib/project-icons";
 import { runQuitCleanup } from "./lib/quit-sequence";
 import { startResourceJournal } from "./lib/resource-metrics/resource-journal";
 import { initSentry } from "./lib/sentry";
+import { getSshHosts } from "./lib/ssh-hosts";
 import { stopPtyDaemons } from "./lib/stop-pty-daemons";
 import { stopMigratedV1SessionsOnBoot } from "./lib/terminal";
 import { readMigratedV1WorkspaceIds } from "./lib/terminal/stop-v1-sessions/migrated-v1-workspaces";
@@ -348,6 +348,7 @@ app.on("before-quit", async (event) => {
 	// Local port-forward listeners hold no state worth draining; drop them so
 	// nothing keeps 127.0.0.1:<port> bound after the app is gone.
 	portForwardManager.stopAll();
+	getSshHosts().stop();
 	// Snapshot all open windows (bounds + org) before they close, so relaunch
 	// restores them. markAppQuitting() stops per-window close handlers from
 	// shrinking the set as windows close one-by-one.
@@ -583,6 +584,11 @@ if (!gotTheLock) {
 			}
 		};
 		void reconcileHostServices();
+		getSshHosts()
+			.start()
+			.catch((error) =>
+				console.error("[main] Failed to start SSH hosts:", error),
+			);
 		// A new token can belong to a different account. Stop immediately and wait
 		// for that account's session membership before starting anything.
 		authEvents.on("token-saved", () => {

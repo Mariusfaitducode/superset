@@ -1,4 +1,4 @@
-import { buildHostRoutingKey } from "@superset/shared/host-routing";
+import { remoteHostUrl } from "renderer/lib/remote-host-url";
 import type { DashboardSidebarWorkspaceHostType } from "../../types";
 
 export interface PullRequestQueryHostRow {
@@ -67,7 +67,7 @@ export function derivePullRequestQueryTargets({
 
 		const hostUrl = isLocal
 			? activeHostUrl
-			: `${relayUrl}/hosts/${buildHostRoutingKey(host.organizationId, host.machineId)}`;
+			: remoteHostUrl(relayUrl, host.organizationId, host.machineId);
 
 		return [
 			{

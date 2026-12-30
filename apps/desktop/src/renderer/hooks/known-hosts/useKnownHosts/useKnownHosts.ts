@@ -1,24 +1,28 @@
-import { buildHostRoutingKey } from "@superset/shared/host-routing";
 import type { RouterOutputs } from "@superset/trpc";
 import type { HostConnectionStatus } from "@superset/workspace-client";
 import { useEffect, useMemo, useState } from "react";
 import { useActiveOrganizationId } from "renderer/hooks/useActiveOrganizationId";
 import { useRelayUrl } from "renderer/hooks/useRelayUrl";
 import { cloudTrpc } from "renderer/lib/cloud-trpc";
+import { electronTrpc } from "renderer/lib/electron-trpc";
 import { getHostEventBus } from "renderer/lib/host-event-bus";
+import { remoteHostUrl } from "renderer/lib/remote-host-url";
 import { hostPresence } from "./utils/hostPresence";
+import { mergeSshHosts } from "./utils/mergeSshHosts";
 
-type HostRow = RouterOutputs["host"]["roster"][number];
+type RosterRow = RouterOutputs["host"]["roster"][number];
+type HostRow = RosterRow & { isRegistered: boolean };
 
 export type KnownHostRow = HostRow & {
 	isOnline: boolean;
 	isConnecting: boolean;
 };
 
-const NO_ROWS: HostRow[] = [];
+const NO_ROWS: RosterRow[] = [];
 
 /**
- * The org's hosts: the roster from the cloud, presence from the relay.
+ * The org's hosts: the roster from the cloud, presence from the relay, plus
+ * the machines this device reaches over SSH.
  *
  * The roster is membership, which changes only on a handful of mutations, so
  * it is fetched on mount, focus and reconnect, invalidated after the user's
@@ -53,7 +57,12 @@ export function useKnownHosts(): {
 			refetchOnReconnect: true,
 		},
 	);
-	const rows = hostsQuery.data ?? NO_ROWS;
+	const roster = hostsQuery.data ?? NO_ROWS;
+	const { data: sshHosts } = electronTrpc.sshHosts.list.useQuery();
+	const rows = useMemo(
+		() => mergeSshHosts(roster, sshHosts ?? [], organizationId),
+		[roster, sshHosts, organizationId],
+	);
 	const presence = useRelayPresence(relayUrl, rows);
 	const hosts = useMemo(
 		() =>
@@ -76,7 +85,7 @@ function useRelayPresence(
 				(row) =>
 					[
 						row.machineId,
-						`${relayUrl}/hosts/${buildHostRoutingKey(row.organizationId, row.machineId)}`,
+						remoteHostUrl(relayUrl, row.organizationId, row.machineId),
 					] as const,
 			),
 		[rows, relayUrl],

@@ -2,7 +2,7 @@ export interface ListedHost {
 	machineId: string;
 	name: string;
 	isOnline: boolean;
-	/** False for this device while it is missing from the cloud roster. */
+	/** False for a machine missing from the cloud roster. */
 	isRegistered: boolean;
 }
 
@@ -18,7 +18,7 @@ export function withThisDevice({
 	fallbackName,
 	settled,
 }: {
-	hosts: ReadonlyArray<{ machineId: string; name: string; isOnline: boolean }>;
+	hosts: readonly ListedHost[];
 	localMachineId: string | null;
 	/** Names this device while the roster has no name for it. */
 	fallbackName: string;
@@ -26,11 +26,11 @@ export function withThisDevice({
 	settled: boolean;
 }): ListedHost[] {
 	const listed = hosts.map(
-		({ machineId, name, isOnline }): ListedHost => ({
+		({ machineId, name, isOnline, isRegistered }): ListedHost => ({
 			machineId,
 			name,
 			isOnline: isOnline || machineId === localMachineId,
-			isRegistered: true,
+			isRegistered,
 		}),
 	);
 	if (
