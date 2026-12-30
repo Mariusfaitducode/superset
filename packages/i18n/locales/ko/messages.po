@@ -5008,9 +5008,6 @@ msgstr "Notion 연결"
 msgid "Connect Notion to run automations when rows change in a data source or someone comments on a page."
 msgstr "Notion을 연결하면 데이터 소스의 행이 바뀌거나 누군가 페이지에 댓글을 달 때 자동화를 실행할 수 있습니다."
 
-msgid "Connect over SSH"
-msgstr "SSH로 연결"
-
 msgid "Connect repos and sync pull requests."
 msgstr "리포지토리를 연결하고 풀 리퀘스트를 동기화합니다."
 
@@ -5089,6 +5086,9 @@ msgstr "연결되었지만 Microsoft Graph가 알림 구독을 거부했습니�
 msgid "Connected, but your Microsoft account could not be linked. Triggers by \"Me\" will not match until you reconnect."
 msgstr "연결되었지만 Microsoft 계정을 연동하지 못했습니다. 다시 연결하기 전까지 \"나\" 기준 트리거가 일치하지 않습니다."
 
+msgid "Connected."
+msgstr "연결되었습니다."
+
 msgid "Connected. Sign-in was cancelled, so triggers by \"Me\" will not match your Teams account until you reconnect."
 msgstr "연결되었습니다. 로그인이 취소되어, 다시 연결하기 전까지 \"나\" 기준 트리거가 Teams 계정과 일치하지 않습니다."
 
@@ -5143,6 +5143,9 @@ msgstr "커넥터에는 위험이 따릅니다"
 
 msgid "Connects for your whole team."
 msgstr "팀 전체에 연결됩니다."
+
+msgid "Connects to a machine you can reach with ssh. If Superset is open there, its agents show up here. Otherwise you can install it as a service."
+msgstr "ssh로 접근할 수 있는 컴퓨터에 연결합니다. 그곳에서 Superset이 열려 있으면 에이전트가 여기에 표시됩니다. 아니면 서비스로 설치할 수 있습니다."
 
 msgid "Connects your account. Teammates connect their own."
 msgstr "내 계정을 연결합니다. 팀원은 각자 연결합니다."
@@ -9906,6 +9909,9 @@ msgstr "플러그인 설치"
 msgid "Install Superset MCP in your client"
 msgstr "클라이언트에 Superset MCP 설치하기"
 
+msgid "Install Superset there"
+msgstr "그곳에 Superset 설치"
+
 msgid "Install the desktop app"
 msgstr "데스크톱 앱 설치"
 
@@ -9930,9 +9936,6 @@ msgstr "설치 경로"
 
 msgid "Installing..."
 msgstr "설치 중..."
-
-msgid "Installs Superset on a machine you can reach with ssh, signs Superset in to your account, and keeps it running as a service."
-msgstr "ssh로 접속할 수 있는 머신에 Superset을 설치하고, Superset을 내 계정으로 로그인시킨 뒤 서비스로 계속 실행합니다."
 
 msgid "Instructions"
 msgstr "지침"
@@ -17546,9 +17549,6 @@ msgstr "사이드바와 작업 목록에 표시됩니다."
 
 msgid "Shown publicly alongside your name."
 msgstr "이름과 함께 공개적으로 표시됩니다."
-
-msgid "Shows a computer where Superset is already open. It needs SSH access with a key: on a Mac, turn on Remote Login in System Settings."
-msgstr "Superset이 이미 열려 있는 컴퓨터를 표시합니다. 키를 사용한 SSH 접근이 필요합니다. Mac에서는 시스템 설정에서 원격 로그인을 켜세요."
 
 #. placeholder {0}: selected.name
 msgid "Shut down {0}"

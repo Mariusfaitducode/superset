@@ -5008,9 +5008,6 @@ msgstr "Connect Notion"
 msgid "Connect Notion to run automations when rows change in a data source or someone comments on a page."
 msgstr "Connect Notion to run automations when rows change in a data source or someone comments on a page."
 
-msgid "Connect over SSH"
-msgstr "Connect over SSH"
-
 msgid "Connect repos and sync pull requests."
 msgstr "Connect repos and sync pull requests."
 
@@ -5089,6 +5086,9 @@ msgstr "Connected, but Microsoft Graph refused the notification subscriptions."
 msgid "Connected, but your Microsoft account could not be linked. Triggers by \"Me\" will not match until you reconnect."
 msgstr "Connected, but your Microsoft account could not be linked. Triggers by \"Me\" will not match until you reconnect."
 
+msgid "Connected."
+msgstr "Connected."
+
 msgid "Connected. Sign-in was cancelled, so triggers by \"Me\" will not match your Teams account until you reconnect."
 msgstr "Connected. Sign-in was cancelled, so triggers by \"Me\" will not match your Teams account until you reconnect."
 
@@ -5143,6 +5143,9 @@ msgstr "Connectors carry risk"
 
 msgid "Connects for your whole team."
 msgstr "Connects for your whole team."
+
+msgid "Connects to a machine you can reach with ssh. If Superset is open there, its agents show up here. Otherwise you can install it as a service."
+msgstr "Connects to a machine you can reach with ssh. If Superset is open there, its agents show up here. Otherwise you can install it as a service."
 
 msgid "Connects your account. Teammates connect their own."
 msgstr "Connects your account. Teammates connect their own."
@@ -9906,6 +9909,9 @@ msgstr "Install plugin"
 msgid "Install Superset MCP in your client"
 msgstr "Install Superset MCP in your client"
 
+msgid "Install Superset there"
+msgstr "Install Superset there"
+
 msgid "Install the desktop app"
 msgstr "Install the desktop app"
 
@@ -9930,9 +9936,6 @@ msgstr "Installed via"
 
 msgid "Installing..."
 msgstr "Installing..."
-
-msgid "Installs Superset on a machine you can reach with ssh, signs Superset in to your account, and keeps it running as a service."
-msgstr "Installs Superset on a machine you can reach with ssh, signs Superset in to your account, and keeps it running as a service."
 
 msgid "Instructions"
 msgstr "Instructions"
@@ -17546,9 +17549,6 @@ msgstr "Shown in the sidebar and task list."
 
 msgid "Shown publicly alongside your name."
 msgstr "Shown publicly alongside your name."
-
-msgid "Shows a computer where Superset is already open. It needs SSH access with a key: on a Mac, turn on Remote Login in System Settings."
-msgstr "Shows a computer where Superset is already open. It needs SSH access with a key: on a Mac, turn on Remote Login in System Settings."
 
 #. placeholder {0}: selected.name
 msgid "Shut down {0}"

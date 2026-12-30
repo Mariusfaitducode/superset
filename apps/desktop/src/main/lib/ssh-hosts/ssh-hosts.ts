@@ -96,11 +96,12 @@ class SshLink {
 		}
 	}
 
-	async connect(): Promise<void> {
+	/** Resolves to the id of the machine that answered. */
+	async connect(): Promise<string> {
 		this.update("connecting", this.error);
 		const env = await this.deps.env();
 		const manifest = await this.deps.readRemoteManifest(this.target, env);
-		if (this.closed) return;
+		if (this.closed) throw new Error("Cancelled");
 		const child = this.deps.openTunnel({
 			target: this.target,
 			localPort: this.port,
@@ -125,7 +126,7 @@ class SshLink {
 			this.waitForHost(manifest.authToken),
 			exited,
 		]);
-		if (this.closed) return;
+		if (this.closed) throw new Error("Cancelled");
 		if (info.hostId === this.deps.localHostId()) {
 			throw new Error(`${this.target} is this device`);
 		}
@@ -137,6 +138,7 @@ class SshLink {
 		};
 		this.secret = manifest.authToken;
 		this.update("online", null);
+		return info.hostId;
 	}
 
 	fail(error: unknown): void {
@@ -241,13 +243,13 @@ export class SshHosts extends EventEmitter {
 	}
 
 	/** Saves the host only once it has answered. */
-	async add(target: string): Promise<void> {
+	async add(target: string): Promise<{ machineId: string }> {
 		if (!isSafeSshTarget(target)) throw new Error("Invalid SSH destination");
 		if (this.links.has(target)) throw new Error(`${target} is already listed`);
 		const link = await this.createLink(target, null);
+		let machineId: string;
 		try {
-			await link.connect();
-			const machineId = link.saved?.machineId;
+			machineId = await link.connect();
 			for (const other of this.links.values()) {
 				if (other !== link && other.saved?.machineId === machineId) {
 					throw new Error(`${target} is already listed as ${other.target}`);
@@ -261,6 +263,7 @@ export class SshHosts extends EventEmitter {
 		}
 		this.write();
 		void link.keepOpen();
+		return { machineId };
 	}
 
 	remove(target: string): void {

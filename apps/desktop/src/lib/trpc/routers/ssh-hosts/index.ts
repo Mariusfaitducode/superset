@@ -12,7 +12,7 @@ export const createSshHostsRouter = () => {
 
 		add: publicProcedure.input(targetInput).mutation(async ({ input }) => {
 			try {
-				await getSshHosts().add(input.target);
+				return await getSshHosts().add(input.target);
 			} catch (error) {
 				throw new TRPCError({
 					code: "PRECONDITION_FAILED",

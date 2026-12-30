@@ -8,7 +8,6 @@ import { PageBody } from "renderer/routes/_authenticated/_dashboard/components/P
 import { PageHeader } from "renderer/routes/_authenticated/_dashboard/components/PageHeader";
 import { SetUpOverSshDialog } from "renderer/routes/_authenticated/components/SetUpOverSshDialog";
 import { useHostsAgents } from "../../hooks/useHostsAgents";
-import { ConnectOverSshDialog } from "./components/ConnectOverSshDialog";
 import { HostPanel } from "./components/HostPanel";
 
 interface HostsViewProps {
@@ -22,7 +21,6 @@ interface HostsViewProps {
  */
 export function HostsView({ selectedMachineId, onSelect }: HostsViewProps) {
 	const { t } = useLingui();
-	const [connectOpen, setConnectOpen] = useState(false);
 	const [sshDialogOpen, setSshDialogOpen] = useState(false);
 	const data = useHostsAgents();
 	const selected =
@@ -43,9 +41,6 @@ export function HostsView({ selectedMachineId, onSelect }: HostsViewProps) {
 						</h1>
 						<div className="flex items-center gap-1.5">
 							<WorkspaceFocusFilterChip size="md" className="h-8" />
-							<Button size="sm" onClick={() => setConnectOpen(true)}>
-								<Trans>Connect over SSH</Trans>
-							</Button>
 							<Button
 								size="sm"
 								variant="outline"
@@ -104,7 +99,6 @@ export function HostsView({ selectedMachineId, onSelect }: HostsViewProps) {
 					</div>
 				</PageBody>
 			</div>
-			<ConnectOverSshDialog open={connectOpen} onOpenChange={setConnectOpen} />
 			<SetUpOverSshDialog
 				open={sshDialogOpen}
 				onOpenChange={setSshDialogOpen}

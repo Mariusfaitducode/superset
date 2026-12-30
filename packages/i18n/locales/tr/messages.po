@@ -5008,9 +5008,6 @@ msgstr "Notion'ı bağla"
 msgid "Connect Notion to run automations when rows change in a data source or someone comments on a page."
 msgstr "Bir veri kaynağında satırlar değiştiğinde veya biri bir sayfaya yorum yaptığında otomasyon çalıştırmak için Notion'ı bağlayın."
 
-msgid "Connect over SSH"
-msgstr "SSH ile bağlan"
-
 msgid "Connect repos and sync pull requests."
 msgstr "Depoları bağlayın ve pull request'leri eşitleyin."
 
@@ -5089,6 +5086,9 @@ msgstr "Bağlandı, ancak Microsoft Graph bildirim aboneliklerini reddetti."
 msgid "Connected, but your Microsoft account could not be linked. Triggers by \"Me\" will not match until you reconnect."
 msgstr "Bağlandı, ancak Microsoft hesabınız ilişkilendirilemedi. \"Ben\" tetikleyicileri siz yeniden bağlanana kadar eşleşmeyecek."
 
+msgid "Connected."
+msgstr "Bağlandı."
+
 msgid "Connected. Sign-in was cancelled, so triggers by \"Me\" will not match your Teams account until you reconnect."
 msgstr "Bağlandı. Oturum açma iptal edildiği için \"Ben\" tetikleyicileri, siz yeniden bağlanana kadar Teams hesabınızla eşleşmeyecek."
 
@@ -5143,6 +5143,9 @@ msgstr "Bağlayıcılar risk taşır"
 
 msgid "Connects for your whole team."
 msgstr "Tüm ekibiniz için bağlanır."
+
+msgid "Connects to a machine you can reach with ssh. If Superset is open there, its agents show up here. Otherwise you can install it as a service."
+msgstr "ssh ile erişebildiğiniz bir makineye bağlanır. Superset orada açıksa aracıları burada görünür. Değilse hizmet olarak kurabilirsiniz."
 
 msgid "Connects your account. Teammates connect their own."
 msgstr "Hesabınızı bağlar. Takım arkadaşlarınız kendi hesaplarını bağlar."
@@ -9906,6 +9909,9 @@ msgstr "Eklenti kur"
 msgid "Install Superset MCP in your client"
 msgstr "Superset MCP'yi istemcinize kurun"
 
+msgid "Install Superset there"
+msgstr "Superset'i oraya kur"
+
 msgid "Install the desktop app"
 msgstr "Masaüstü uygulamasını kurun"
 
@@ -9930,9 +9936,6 @@ msgstr "Kurulum yolu"
 
 msgid "Installing..."
 msgstr "Kuruluyor..."
-
-msgid "Installs Superset on a machine you can reach with ssh, signs Superset in to your account, and keeps it running as a service."
-msgstr "ssh ile erişebildiğin bir makineye Superset'i kurar, Superset'te hesabınla oturum açar ve Superset'i bir hizmet olarak çalışır durumda tutar."
 
 msgid "Instructions"
 msgstr "Yönergeler"
@@ -17546,9 +17549,6 @@ msgstr "Kenar çubuğunda ve görev listesinde gösterilir."
 
 msgid "Shown publicly alongside your name."
 msgstr "Adınızın yanında herkese açık gösterilir."
-
-msgid "Shows a computer where Superset is already open. It needs SSH access with a key: on a Mac, turn on Remote Login in System Settings."
-msgstr "Superset'in zaten açık olduğu bir bilgisayarı gösterir. Anahtarla SSH erişimi gerekir: Mac'te Sistem Ayarları'ndan Uzaktan Oturum Açma'yı açın."
 
 #. placeholder {0}: selected.name
 msgid "Shut down {0}"

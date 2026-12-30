@@ -5008,9 +5008,6 @@ msgstr "连接Notion"
 msgid "Connect Notion to run automations when rows change in a data source or someone comments on a page."
 msgstr "连接Notion，在数据源中的行发生变化或有人评论页面时运行自动化。"
 
-msgid "Connect over SSH"
-msgstr "通过 SSH 连接"
-
 msgid "Connect repos and sync pull requests."
 msgstr "连接仓库并同步拉取请求。"
 
@@ -5089,6 +5086,9 @@ msgstr "已连接，但Microsoft Graph拒绝了通知订阅。"
 msgid "Connected, but your Microsoft account could not be linked. Triggers by \"Me\" will not match until you reconnect."
 msgstr "已连接，但无法关联你的Microsoft账户。在你重新连接之前，按“我”设置的触发器不会匹配。"
 
+msgid "Connected."
+msgstr "已连接。"
+
 msgid "Connected. Sign-in was cancelled, so triggers by \"Me\" will not match your Teams account until you reconnect."
 msgstr "已连接。登录被取消，因此在你重新连接之前，按“我”设置的触发器不会匹配到你的Teams账户。"
 
@@ -5143,6 +5143,9 @@ msgstr "连接器存在风险"
 
 msgid "Connects for your whole team."
 msgstr "为整个团队连接。"
+
+msgid "Connects to a machine you can reach with ssh. If Superset is open there, its agents show up here. Otherwise you can install it as a service."
+msgstr "连接到可通过 ssh 访问的机器。如果那里已打开 Superset，其代理会显示在这里。否则你可以将其安装为服务。"
 
 msgid "Connects your account. Teammates connect their own."
 msgstr "连接您的账户。团队成员各自连接。"
@@ -9906,6 +9909,9 @@ msgstr "安装插件"
 msgid "Install Superset MCP in your client"
 msgstr "在你的客户端里安装Superset MCP"
 
+msgid "Install Superset there"
+msgstr "在那里安装 Superset"
+
 msgid "Install the desktop app"
 msgstr "安装桌面应用"
 
@@ -9930,9 +9936,6 @@ msgstr "安装方式"
 
 msgid "Installing..."
 msgstr "正在安装..."
-
-msgid "Installs Superset on a machine you can reach with ssh, signs Superset in to your account, and keeps it running as a service."
-msgstr "在可通过 ssh 访问的机器上安装 Superset，将 Superset 登录到你的账户，并让它作为服务持续运行。"
 
 msgid "Instructions"
 msgstr "说明"
@@ -17546,9 +17549,6 @@ msgstr "会显示在侧边栏和任务列表中。"
 
 msgid "Shown publicly alongside your name."
 msgstr "会与你的名字一起公开显示。"
-
-msgid "Shows a computer where Superset is already open. It needs SSH access with a key: on a Mac, turn on Remote Login in System Settings."
-msgstr "显示已打开 Superset 的电脑。需要使用密钥的 SSH 访问：在 Mac 上，请在系统设置中打开远程登录。"
 
 #. placeholder {0}: selected.name
 msgid "Shut down {0}"
